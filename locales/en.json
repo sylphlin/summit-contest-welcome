@@ -24,7 +24,7 @@
       "tag": "Generative Video · Directing",
       "title": "Countdown Video Challenge",
       "description": "Direct a cinematic 4→0 countdown short with generative AI, earn a 6-axis AI director critique, and aim for a coveted UR rarity crest.",
-      "pills": ["~5 min", "Solo Creation", "6-Axis AI Judge"],
+      "pills": ["20 mins", "Solo Creation", "6-Axis AI Judge"],
       "canvas": {
         "caption": "AI Director Stage Preview",
         "rarityLabel": "UR Rarity Crest",
@@ -36,7 +36,7 @@
       "tag": "Agent Strategy · Grid Arena",
       "title": "AI Dino Grid Arena",
       "description": "Command your Radiant Gold Dino against four tiers of AI rivals — outmaneuver walls to claim coins, gems, and high-value +15 meteor drops.",
-      "pills": ["~5 min", "Strategy Arena", "Live Replay"],
+      "pills": ["20 mins", "Strategy Arena", "Live Replay"],
       "canvas": {
         "caption": "Live Grid Arena Preview",
         "meteorLabel": "METEOR +15",
@@ -48,7 +48,7 @@
       "tag": "Smart Routing · Dispatch",
       "title": "Smart Ticket Dispatcher",
       "description": "Harness the Gemini Dispatcher Core to catch misclassified tickets mid-flight and route four live queues across six specialist workers for top score.",
-      "pills": ["~5 min", "Live Routing", "Mislabel Catch"],
+      "pills": ["20 mins", "Live Routing", "Mislabel Catch"],
       "canvas": {
         "caption": "Gemini Core Router Preview",
         "hubLabel": "CORE",
