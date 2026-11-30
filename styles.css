@@ -1,0 +1,561 @@
+/* ==========================================================================
+   Google Cloud AI Builder Challenge — Light Studio Booth Welcome Portal
+   Pure Vanilla CSS, aligned with sibling Light Studio challenge workbenches.
+   ========================================================================== */
+
+:root {
+  /* Light Studio Canvas & Surface Tokens */
+  --bg-page: #f5f6f8;
+  --bg-page-top: #fafbfc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eceff4;
+  --bg-subtle-hover: #e2e7ef;
+
+  --border-hairline: #dce1e9;
+  --border-strong: #c4ccd8;
+
+  /* Editorial Ink Hierarchy */
+  --text-primary: #11161d;
+  --text-secondary: #434d5e;
+  --text-muted: #5d687b;
+
+  /* Charcoal Studio Action + Subtle Per-Challenge Signature Dots */
+  --accent-ink: #141a24;
+  --accent-ink-hover: #242f40;
+  --accent-video: #b83b28;
+  --accent-dino: #b47b00;
+  --accent-ticket: #0284c7;
+
+  /* Dark Stage Viewports */
+  --stage-video: #07090d;
+  --stage-dino: #090c10;
+  --stage-ticket: #090d14;
+
+  /* Typography */
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  /* Radii, Shadows & Motion */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 1px 2px rgba(17, 22, 29, 0.04),
+    0 6px 18px rgba(17, 22, 29, 0.05);
+  --shadow-card-hover: 0 4px 10px rgba(17, 22, 29, 0.06),
+    0 18px 36px rgba(17, 22, 29, 0.1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: linear-gradient(180deg, var(--bg-page-top) 0%, var(--bg-page) 38%);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+select {
+  font-family: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Header Bar & Language Switcher
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.header-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  flex-shrink: 0;
+  border-radius: 7px;
+  box-shadow: 0 1px 3px rgba(17, 22, 29, 0.14);
+}
+
+.brand-text {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 14px;
+  background-color: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.brand-sub {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Segmented Pill Switcher (<= 3 locales) */
+.lang-pill-group {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.lang-pill-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.lang-pill-btn:hover:not([aria-pressed="true"]) {
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.lang-pill-btn[aria-pressed="true"] {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(17, 22, 29, 0.1);
+}
+
+.lang-pill-btn:focus-visible,
+.lang-select:focus-visible,
+.card-cta:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+/* Scalable Dropdown Switcher (> 3 locales) */
+.lang-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lang-select {
+  appearance: none;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 7px 32px 7px 14px;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out);
+}
+
+.lang-select:hover {
+  border-color: var(--accent-ink);
+}
+
+.lang-select-chevron {
+  position: absolute;
+  right: 11px;
+  pointer-events: none;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Main Arena & Hero
+   ========================================================================== */
+
+.arena-main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 36px 28px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero {
+  margin-bottom: 30px;
+  max-width: 760px;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.028em;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.hero-subtitle {
+  font-size: 0.975rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Three Side-by-Side Challenge Cards
+   ========================================================================== */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.challenge-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out),
+    border-color 240ms var(--ease-out);
+}
+
+.challenge-card:hover,
+.challenge-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-strong);
+}
+
+/* Dark High-Contrast Animated Canvas Viewport */
+.card-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-hairline);
+  user-select: none;
+}
+
+.card-viewport--video {
+  background-color: var(--stage-video);
+}
+
+.card-viewport--dino {
+  background-color: var(--stage-dino);
+}
+
+.card-viewport--ticket {
+  background-color: var(--stage-ticket);
+}
+
+.preview-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Card Copy & Controls */
+.card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.card-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.card-accent-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.challenge-card--video .card-accent-dot {
+  background-color: var(--accent-video);
+}
+
+.challenge-card--dino .card-accent-dot {
+  background-color: var(--accent-dino);
+}
+
+.challenge-card--ticket .card-accent-dot {
+  background-color: var(--accent-ticket);
+}
+
+.card-tag {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.018em;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+.card-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.card-footer {
+  margin-top: auto;
+}
+
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-ink);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: -0.005em;
+  transition: background-color 180ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.card-cta:hover {
+  background-color: var(--accent-ink-hover);
+}
+
+.card-cta:active {
+  transform: translateY(1px);
+}
+
+.card-cta-arrow {
+  transition: transform 200ms var(--ease-out);
+}
+
+.challenge-card:hover .card-cta-arrow,
+.card-cta:focus-visible .card-cta-arrow {
+  transform: translateX(4px);
+}
+
+.card-cta--disabled {
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  border-top: 1px solid var(--border-hairline);
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+.footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.footer-brand {
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints & Reduced Motion
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 680px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero {
+    margin: 0 auto 28px;
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    padding: 12px 16px;
+  }
+
+  .brand-divider,
+  .brand-sub {
+    display: none;
+  }
+
+  .arena-main {
+    padding: 24px 16px 32px;
+  }
+
+  .card-body {
+    padding: 18px;
+  }
+
+  .footer-inner {
+    padding: 14px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .challenge-card,
+  .card-cta,
+  .card-cta-arrow,
+  .lang-pill-btn {
+    transition: none;
+  }
+
+  .challenge-card:hover,
+  .challenge-card:focus-within {
+    transform: none;
+  }
+
+  .challenge-card:hover .card-cta-arrow {
+    transform: none;
+  }
+}

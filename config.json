@@ -1,0 +1,13 @@
+{
+  "challenges": {
+    "video": {
+      "url": "https://beijing-countdown-challenge-184444208469.asia-east1.run.app"
+    },
+    "dino": {
+      "url": "https://beijing-dino-arena-184444208469.asia-east1.run.app"
+    },
+    "ticket": {
+      "url": "https://beijing-ticket-dispatcher-184444208469.asia-east1.run.app"
+    }
+  }
+}

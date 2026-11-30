@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "title": "Google Cloud AI Builder Challenge",
+    "description": "Choose one of three hands-on Google Cloud AI booth challenges: generative video directing, AI dino grid strategy, or smart ticket dispatching."
+  },
+  "header": {
+    "brand": "Google Cloud AI Builder Challenge",
+    "subtitle": "Interactive Booth Arena",
+    "langSwitcherAria": "Switch interface language"
+  },
+  "hero": {
+    "eyebrow": "INTERACTIVE AI ARENA",
+    "title": "Choose Your AI Builder Challenge",
+    "subtitle": "Pick any of three live hands-on challenges — direct a generative countdown film, outsmart rivals in a grid arena, or tune a real-time ticket router."
+  },
+  "actions": {
+    "startChallenge": "Start Challenge",
+    "urlUnavailable": "Unavailable",
+    "enterCardAria": "Launch challenge: "
+  },
+  "challenges": {
+    "video": {
+      "index": "01",
+      "tag": "Generative Video · Directing",
+      "title": "Countdown Video Challenge",
+      "description": "Direct a cinematic 4→0 countdown short with generative AI, earn a 6-axis AI director critique, and aim for a coveted UR rarity crest.",
+      "pills": ["~5 min", "Solo Creation", "6-Axis AI Judge"],
+      "canvas": {
+        "caption": "AI Director Stage Preview",
+        "rarityLabel": "UR Rarity Crest",
+        "radarAxes": ["Story", "Pace", "Light", "Craft", "Morph", "Unity"]
+      }
+    },
+    "dino": {
+      "index": "02",
+      "tag": "Agent Strategy · Grid Arena",
+      "title": "AI Dino Grid Arena",
+      "description": "Command your Radiant Gold Dino against four tiers of AI rivals — outmaneuver walls to claim coins, gems, and high-value +15 meteor drops.",
+      "pills": ["~5 min", "Strategy Arena", "Live Replay"],
+      "canvas": {
+        "caption": "Live Grid Arena Preview",
+        "meteorLabel": "METEOR +15",
+        "scoreLabel": "PTS"
+      }
+    },
+    "ticket": {
+      "index": "03",
+      "tag": "Smart Routing · Dispatch",
+      "title": "Smart Ticket Dispatcher",
+      "description": "Harness the Gemini Dispatcher Core to catch misclassified tickets mid-flight and route four live queues across six specialist workers for top score.",
+      "pills": ["~5 min", "Live Routing", "Mislabel Catch"],
+      "canvas": {
+        "caption": "Gemini Core Router Preview",
+        "hubLabel": "CORE",
+        "reclassifyLabel": "RECLASSIFIED"
+      }
+    }
+  },
+  "footer": {
+    "poweredBy": "Powered by Google Cloud & Gemini",
+    "kioskNote": "Select “Next Participant” after your run to return here"
+  }
+}
