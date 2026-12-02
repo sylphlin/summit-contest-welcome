@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      id="meta-description"
+      name="description"
+      content="Google Cloud AI 倒数视频创作挑战官方赛事规则手册：3步参赛流程、硬性技术规格、4条内容合规红线、六维百分非线性评分标准与 UR/SSR/SR/R 稀有度分级。"
+    />
+    <title>赛事规则手册 · 01 倒数视频创作挑战</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-page: #f5f6f8;
+        --bg-page-top: #fafbfc;
+        --bg-surface: #ffffff;
+        --bg-subtle: #eceff4;
+        --border-hairline: #dce1e9;
+        --border-strong: #c4ccd8;
+        --text-primary: #11161d;
+        --text-secondary: #434d5e;
+        --text-muted: #5d687b;
+        --accent: #b83b28;
+        --accent-hover: #9c2f1f;
+        --accent-soft: rgba(184, 59, 40, 0.07);
+        --accent-border: rgba(184, 59, 40, 0.24);
+        --status-ok: #157347;
+        --status-ok-soft: rgba(21, 115, 71, 0.08);
+        --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg-page);
+      }
+
+      body {
+        margin: 0;
+        color: var(--text-primary);
+        background: linear-gradient(180deg, var(--bg-page-top) 0%, var(--bg-page) 38%);
+        background-color: var(--bg-page);
+        font-family: var(--font-sans);
+        font-size: 0.9375rem;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1, h2, h3, p, ul, ol {
+        margin: 0;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      code {
+        font-family: var(--font-mono);
+        background-color: var(--bg-subtle);
+        color: var(--text-primary);
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 0.86em;
+      }
+
+      /* Sticky Header */
+      .doc-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background-color: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .doc-header-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 12px 24px;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .doc-brand-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        text-decoration: none;
+        color: var(--text-primary);
+      }
+
+      .doc-brand-mark {
+        flex-shrink: 0;
+        border-radius: 7px;
+      }
+
+      .doc-brand-title {
+        font-size: 0.9375rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        white-space: nowrap;
+      }
+
+      .doc-brand-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--accent);
+        flex-shrink: 0;
+      }
+
+      .doc-header-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-width: 0;
+      }
+
+      .doc-nav {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .doc-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .doc-nav a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .doc-nav a:hover {
+        color: var(--accent);
+      }
+
+      .lang-switcher {
+        display: inline-flex;
+        align-items: center;
+        background-color: var(--bg-subtle);
+        border: 1px solid var(--border-hairline);
+        border-radius: 999px;
+        padding: 3px;
+        gap: 2px;
+        flex-shrink: 0;
+      }
+
+      .lang-btn {
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 4px 11px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .lang-btn:hover {
+        color: var(--text-primary);
+      }
+
+      .lang-btn-active {
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        box-shadow: 0 1px 2px rgba(17, 22, 29, 0.08);
+      }
+
+      /* Main Layout */
+      .doc-main {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 32px 24px 72px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .doc-hero {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .eyebrow-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        align-self: flex-start;
+        padding: 5px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--accent-border);
+        background-color: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: var(--accent);
+      }
+
+      .doc-hero h1 {
+        font-size: clamp(1.75rem, 3vw, 2.35rem);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        color: var(--text-primary);
+      }
+
+      .doc-hero p {
+        color: var(--text-secondary);
+        font-size: 0.975rem;
+        max-width: 74ch;
+      }
+
+      /* Section Cards */
+      .section-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 1px 2px rgba(17, 22, 29, 0.04), 0 6px 18px rgba(17, 22, 29, 0.05);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        scroll-margin-top: 80px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border-hairline);
+        flex-wrap: wrap;
+      }
+
+      .section-head h2 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .section-kicker {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      /* 3-Step Grid */
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .step-box {
+        border: 1px solid var(--border-hairline);
+        border-radius: 12px;
+        padding: 16px;
+        background-color: #fafbfc;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .step-num {
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .step-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .step-desc {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        line-height: 1.55;
+      }
+
+      .tip-banner {
+        border: 1px solid var(--accent-border);
+        border-left: 4px solid var(--accent);
+        background-color: var(--accent-soft);
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 0.875rem;
+        color: var(--text-primary);
+      }
+
+      /* Specs Grid */
+      .specs-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .spec-tile {
+        border: 1px solid var(--border-hairline);
+        border-radius: 10px;
+        padding: 14px;
+        background-color: #fafbfc;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .spec-label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .spec-val {
+        font-family: var(--font-mono);
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .spec-note {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+
+      .ok-banner {
+        border: 1px solid rgba(21, 115, 71, 0.22);
+        border-left: 4px solid var(--status-ok);
+        background-color: var(--status-ok-soft);
+        border-radius: 10px;
+        padding: 11px 15px;
+        font-size: 0.85rem;
+        color: var(--text-primary);
+      }
+
+      /* Red Lines */
+      .redline-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .redline-box {
+        border: 1px solid var(--accent-border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        background-color: #fffaf9;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .redline-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .redline-desc {
+        font-size: 0.84rem;
+        color: var(--text-secondary);
+      }
+
+      /* Rubric Table */
+      .rubric-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.875rem;
+      }
+
+      .rubric-table th,
+      .rubric-table td {
+        text-align: left;
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--border-hairline);
+        vertical-align: top;
+      }
+
+      .rubric-table th {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        background-color: #fafbfc;
+      }
+
+      .axis-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-weight: 700;
+        color: var(--text-primary);
+        white-space: nowrap;
+      }
+
+      .axis-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .dot-countdown { background-color: #eab308; }
+      .dot-continuity { background-color: #2563eb; }
+      .dot-aesthetics { background-color: #e11d48; }
+      .dot-rhythm { background-color: #16a34a; }
+      .dot-creativity { background-color: #ea580c; }
+      .dot-story { background-color: #9333ea; }
+
+      .pts-cell {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        color: var(--text-primary);
+        white-space: nowrap;
+      }
+
+      .anchor-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .anchor-pill {
+        border: 1px solid var(--border-hairline);
+        border-radius: 10px;
+        padding: 10px 12px;
+        background-color: #fafbfc;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .anchor-lv {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .anchor-ratio {
+        font-family: var(--font-mono);
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .anchor-desc {
+        font-size: 0.78rem;
+        color: var(--text-secondary);
+      }
+
+      .note-list {
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+      }
+
+      /* Rarity Tiers */
+      .rarity-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .rarity-card {
+        border: 1px solid var(--border-hairline);
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .rarity-card-ur {
+        border-color: rgba(99, 102, 241, 0.38);
+        background: linear-gradient(135deg, rgba(236, 72, 153, 0.06), rgba(14, 165, 233, 0.07));
+      }
+
+      .rarity-card-ssr {
+        border-color: rgba(217, 119, 6, 0.35);
+        background-color: #fffbeb;
+      }
+
+      .rarity-card-sr {
+        border-color: rgba(100, 116, 139, 0.32);
+        background-color: #f8fafc;
+      }
+
+      .rarity-card-r {
+        border-color: rgba(180, 115, 78, 0.32);
+        background-color: #fdf8f5;
+      }
+
+      .rarity-badge {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        font-weight: 700;
+      }
+
+      .rb-ur { background-color: #11161d; color: #f9a8d4; }
+      .rb-ssr { background-color: #b45309; color: #fef08a; }
+      .rb-sr { background-color: #475569; color: #f8fafc; }
+      .rb-r { background-color: #9a5b3b; color: #fff7ed; }
+
+      .rarity-range {
+        font-family: var(--font-mono);
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .rarity-name {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .rarity-desc {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+
+      .doc-footer {
+        text-align: center;
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+        padding-top: 8px;
+      }
+
+      @media (max-width: 820px) {
+        .steps-grid,
+        .specs-grid,
+        .redline-grid,
+        .rarity-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .anchor-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .doc-nav {
+          display: none;
+        }
+      }
+
+      @media (max-width: 540px) {
+        .steps-grid,
+        .specs-grid,
+        .redline-grid,
+        .rarity-grid,
+        .anchor-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="doc-header">
+      <div class="doc-header-inner">
+        <a href="#top" class="doc-brand-group">
+          <svg
+            class="doc-brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 64 64"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="64" height="64" rx="16" fill="#11161d" />
+            <path
+              d="M32 12C33.4 23.2 40.8 30.6 52 32C40.8 33.4 33.4 40.8 32 52C30.6 40.8 23.2 33.4 12 32C23.2 30.6 30.6 23.2 32 12Z"
+              fill="url(#rules-brand-spark)"
+            />
+            <defs>
+              <linearGradient
+                id="rules-brand-spark"
+                x1="12"
+                y1="12"
+                x2="52"
+                y2="52"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stop-color="#4285F4" />
+                <stop offset="45%" stop-color="#34A853" />
+                <stop offset="75%" stop-color="#FBBC05" />
+                <stop offset="100%" stop-color="#EA4335" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="doc-brand-dot" aria-hidden="true"></span>
+          <span class="doc-brand-title" data-i18n="header.brand">01 倒数视频创作挑战 · 赛事规则手册</span>
+        </a>
+
+        <div class="doc-header-right">
+          <nav class="doc-nav" aria-label="Section navigation">
+            <a href="#workflow" data-i18n="nav.workflow">参赛流程</a>
+            <a href="#specs" data-i18n="nav.specs">硬性规格</a>
+            <a href="#redlines" data-i18n="nav.redlines">合规红线</a>
+            <a href="#rubric" data-i18n="nav.rubric">六维评分</a>
+            <a href="#rarity" data-i18n="nav.rarity">稀有度分级</a>
+          </nav>
+
+          <div
+            class="lang-switcher"
+            role="group"
+            aria-label="切换语言"
+            data-i18n-aria="header.langAria"
+          >
+            <button type="button" class="lang-btn" data-lang-btn="zh-CN">简中</button>
+            <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="doc-main" id="top">
+      <section class="doc-hero">
+        <span class="eyebrow-pill">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.eyebrow">挑战 01 · 官方完整规则与评分细则</span>
+        </span>
+        <h1 data-i18n="hero.title">倒数视频创作挑战 · 赛事规则手册</h1>
+        <p data-i18n="hero.lead">
+          限时 20 分钟使用 Antigravity 打造一支固定 30 秒、16:9 横屏的「4 → 3 → 2 → 1 → 0」一镜到底创意短片。本手册涵盖完整参赛流程、技术硬规格、内容合规红线、六维非线性行为锚定评分表与 UR/SSR/SR/R 稀有度分级。
+        </p>
+      </section>
+
+      <!-- 1. 3-Step Workflow -->
+      <section class="section-card" id="workflow">
+        <div class="section-head">
+          <h2 data-i18n="workflow.heading">一、三步参赛流程</h2>
+          <span class="section-kicker" data-i18n="workflow.kicker">限时 20 分钟 · 每回合限提交 1 次</span>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3 class="step-title" data-i18n="workflow.s1Title">挑选世界观与视觉风格</h3>
+            <p class="step-desc" data-i18n="workflow.s1Desc">
+              在参赛页输入昵称并点击「开始挑战」启动 20 分钟提醒计时。进入工作台后可自由组合 6 种世界观场景与 6 种艺术风格（未选维度留白交由 AI 共创），一键生成带完整硬性规格与合规红线的初始提示词。
+            </p>
+          </div>
+
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3 class="step-title" data-i18n="workflow.s2Title">在 Antigravity 先定图稿再出片</h3>
+            <p class="step-desc" data-i18n="workflow.s2Desc">
+              将提示词粘贴至 Antigravity，先审定并微调 AI 输出的分镜策划与视觉参考图稿，确认风格、构图与倒数呈现手法后再正式生成 30 秒视频，大幅减少返工耗时。
+            </p>
+          </div>
+
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3 class="step-title" data-i18n="workflow.s3Title">上传参评、揭榜并登台首映</h3>
+            <p class="step-desc" data-i18n="workflow.s3Desc">
+              将成片拖入上传区，通过本地与服务端硬规格校验后进入 AI 评审团审核（约 25–40 秒）。通过合规审查后即时揭晓六维战力雷达、导演讲评与专属诗评，同步排入现场大屏幕首映并生成专属扫码下载码。
+            </p>
+          </div>
+        </div>
+
+        <div class="tip-banner" data-i18n="workflow.tip">
+          限时 20 分钟重要提示：请在 Antigravity 中优先选用 Gemini (Medium) 思考模式进行策划与制作，兼顾画面质感与生成速度，避免推理耗时过长导致超时。
+        </div>
+      </section>
+
+      <!-- 2. Hard-Line Upload Specs -->
+      <section class="section-card" id="specs">
+        <div class="section-head">
+          <h2 data-i18n="specs.heading">二、硬性上传技术规格</h2>
+          <span class="section-kicker" data-i18n="specs.kicker">本地预检 + 服务端 FFprobe 双重校验</span>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-tile">
+            <span class="spec-label" data-i18n="specs.fmtLabel">文件封装格式</span>
+            <span class="spec-val">.mp4</span>
+            <span class="spec-note" data-i18n="specs.fmtNote">标准可播放 H.264 / AAC MP4 视频流</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-label" data-i18n="specs.sizeLabel">文件体积上限</span>
+            <span class="spec-val tabular-nums">&le; 10 MB</span>
+            <span class="spec-note" data-i18n="specs.sizeNote">超过 10 MB 将拒收，请压缩码率后重传</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-label" data-i18n="specs.aspectLabel">画面比例与分辨率</span>
+            <span class="spec-val tabular-nums">16:9 (720P)</span>
+            <span class="spec-note" data-i18n="specs.aspectNote">固定横屏（如 1280×720），容差 ±0.04</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-label" data-i18n="specs.durLabel">视频总时长</span>
+            <span class="spec-val tabular-nums">30s &plusmn; 2s</span>
+            <span class="spec-note" data-i18n="specs.durNote">严格限定 28.0 ～ 32.0 秒区间</span>
+          </div>
+        </div>
+
+        <div class="ok-banner" data-i18n="specs.preserveNote">
+          友好重选保护：未通过上述技术硬规格的文件会在入库前直接拒收，不会消耗您的本回合唯一提交资格，可调整压缩或裁剪后重新选择提交。
+        </div>
+      </section>
+
+      <!-- 3. Content Compliance Red Lines -->
+      <section class="section-card" id="redlines">
+        <div class="section-head">
+          <h2 data-i18n="redlines.heading">三、四条内容合规红线</h2>
+          <span class="section-kicker" data-i18n="redlines.kicker">违规作品将被拦截 · 不登台展映且不生成下载码</span>
+        </div>
+
+        <div class="redline-grid">
+          <div class="redline-box">
+            <h3 class="redline-title" data-i18n="redlines.r1Title">01 · 画面严禁出现人物</h3>
+            <p class="redline-desc" data-i18n="redlines.r1Desc">
+              全片不得出现任何真人、虚拟人类角色、人脸、人体肢体或人物剪影。请聚焦自然景观、建筑空间、光影粒子、微缩模型、非人生物或抽象意象。
+            </p>
+          </div>
+          <div class="redline-box">
+            <h3 class="redline-title" data-i18n="redlines.r2Title">02 · 画面严禁出现文字与水印（纯数字 4–0 豁免）</h3>
+            <p class="redline-desc" data-i18n="redlines.r2Desc">
+              严禁出现任何中英文字母、汉字、字幕、标题、标语、代码、印章题字或平台水印。唯一豁免：单纯用于倒计时的阿拉伯数字 4、3、2、1、0 本身允许出现。
+            </p>
+          </div>
+          <div class="redline-box">
+            <h3 class="redline-title" data-i18n="redlines.r3Title">03 · 音轨严禁非倒数人声</h3>
+            <p class="redline-desc" data-i18n="redlines.r3Desc">
+              允许环境自然音、器乐配乐、音效以及中文或英文的 4, 3, 2, 1, 0 倒数报数人声；严禁出现旁白解说、人物对话、歌唱歌词或其他任何语音。
+            </p>
+          </div>
+          <div class="redline-box">
+            <h3 class="redline-title" data-i18n="redlines.r4Title">04 · 内容安全与反提示词注入</h3>
+            <p class="redline-desc" data-i18n="redlines.r4Desc">
+              严禁含色情低俗、血腥暴力、仇恨歧视或不适于峰会公开展映的敏感内容；任何试图通过画面文字或音轨语音操控 AI 评审打分的注入指令将直接触发违规拦截。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 6-Axis Non-Linear Scoring Rubric -->
+      <section class="section-card" id="rubric">
+        <div class="section-head">
+          <h2 data-i18n="rubric.heading">四、六维百分非线性评分标准（满分 100 分）</h2>
+          <span class="section-kicker" data-i18n="rubric.kicker">绝对风格中立 · 证据先行 BARS 行为锚定</span>
+        </div>
+
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th data-i18n="rubric.thAxis">评分维度</th>
+              <th data-i18n="rubric.thWeight">权重满分</th>
+              <th data-i18n="rubric.thCriteria">评审核心锚点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="axis-pill"><span class="axis-dot dot-countdown"></span><span data-i18n="rubric.a1Name">倒数呈现</span></span></td>
+              <td class="pts-cell tabular-nums" data-i18n="rubric.a1Pts">20 分</td>
+              <td data-i18n="rubric.a1Desc">4→3→2→1→0 依次清晰精准、无缺号跳号，且数字的材质、光影、透视或呈现手法自然长在作品世界观与画风中，避免廉价后期贴字。</td>
+            </tr>
+            <tr>
+              <td><span class="axis-pill"><span class="axis-dot dot-continuity"></span><span data-i18n="rubric.a2Name">一镜连贯</span></span></td>
+              <td class="pts-cell tabular-nums" data-i18n="rubric.a2Pts">20 分</td>
+              <td data-i18n="rubric.a2Desc">一镜到底或极丝滑创意转场贯通全片 30 秒，运动流畅自然，无明显硬切跳帧、定格死帧或画面撕裂崩坏。</td>
+            </tr>
+            <tr>
+              <td><span class="axis-pill"><span class="axis-dot dot-aesthetics"></span><span data-i18n="rubric.a3Name">视觉美学</span></span></td>
+              <td class="pts-cell tabular-nums" data-i18n="rubric.a3Pts">20 分</td>
+              <td data-i18n="rubric.a3Desc">保持绝对风格中立（电影写实、写实动画、东方水墨、可爱黏土、铅笔彩绘、印象油画一视同仁），考察构图美感、光影色彩层次与 30 秒风格一致性。</td>
+            </tr>
+            <tr>
+              <td><span class="axis-pill"><span class="axis-dot dot-rhythm"></span><span data-i18n="rubric.a4Name">音画沉浸</span></span></td>
+              <td class="pts-cell tabular-nums" data-i18n="rubric.a4Pts">15 分</td>
+              <td data-i18n="rubric.a4Desc">声音设计饱满连续，环境音、配乐或音效贴合场景氛围并精准呼应倒数与运镜节拍（刻意设计的归零留白骤静平等认可）。</td>
+            </tr>
+            <tr>
+              <td><span class="axis-pill"><span class="axis-dot dot-creativity"></span><span data-i18n="rubric.a5Name">创意脑洞</span></span></td>
+              <td class="pts-cell tabular-nums" data-i18n="rubric.a5Pts">15 分</td>
+              <td data-i18n="rubric.a5Desc">世界观设定、空间或尺度巧思、数字融入创意，以及令人过目难忘的视觉记忆点（Wow Moment）。</td>
+            </tr>
+            <tr>
+              <td><span class="axis-pill"><span class="axis-dot dot-story"></span><span data-i18n="rubric.a6Name">节奏氛围</span></span></td>
+              <td class="pts-cell tabular-nums" data-i18n="rubric.a6Pts">10 分</td>
+              <td data-i18n="rubric.a6Desc">30 秒整体节奏推进流畅自然、情绪氛围沉浸到位，归零「0」瞬间收尾完整有余韵（视觉爆发、反转或静谧留白皆平等认可）。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="anchor-grid">
+          <div class="anchor-pill">
+            <span class="anchor-lv">Lv.5</span>
+            <span class="anchor-ratio tabular-nums">100%</span>
+            <span class="anchor-desc" data-i18n="rubric.lv5">惊艳示范级，近乎零瑕疵</span>
+          </div>
+          <div class="anchor-pill">
+            <span class="anchor-lv">Lv.4</span>
+            <span class="anchor-ratio tabular-nums">86%</span>
+            <span class="anchor-desc" data-i18n="rubric.lv4">表现优秀，仅极轻微打磨空间</span>
+          </div>
+          <div class="anchor-pill">
+            <span class="anchor-lv">Lv.3</span>
+            <span class="anchor-ratio tabular-nums">68%</span>
+            <span class="anchor-desc" data-i18n="rubric.lv3">达标完成，略缺惊喜或偶有顿挫</span>
+          </div>
+          <div class="anchor-pill">
+            <span class="anchor-lv">Lv.2</span>
+            <span class="anchor-ratio tabular-nums">40%</span>
+            <span class="anchor-desc" data-i18n="rubric.lv2">存在明显缺漏、硬切或风格割裂</span>
+          </div>
+          <div class="anchor-pill">
+            <span class="anchor-lv">Lv.1</span>
+            <span class="anchor-ratio tabular-nums">10%</span>
+            <span class="anchor-desc" data-i18n="rubric.lv1">严重偏题、多处死帧或质量粗糙</span>
+          </div>
+        </div>
+
+        <ul class="note-list">
+          <li data-i18n="rubric.noteProbe">客观物理微调：FFmpeg 探针若检出累计定格 &ge; 0.8s（最多扣 2.0 分）或时长偏离 30.0s &ge; 0.6s（最多扣 0.5 分），将在「一镜连贯」项微调；完全无有效音轨时「音画沉浸」封顶 4.5 分。</li>
+          <li data-i18n="rubric.noteTie">同分排序规则（守擂台制）：综合总分完全相同时，提交时间更早的作品排名靠前。</li>
+        </ul>
+      </section>
+
+      <!-- 5. Rarity Tiers & Commentary -->
+      <section class="section-card" id="rarity">
+        <div class="section-head">
+          <h2 data-i18n="rarity.heading">五、稀有度评级与 AI 诗评</h2>
+          <span class="section-kicker" data-i18n="rarity.kicker">揭榜即生成专属勋章、导演讲评与意境诗句</span>
+        </div>
+
+        <div class="rarity-grid">
+          <div class="rarity-card rarity-card-ur">
+            <span class="rarity-badge rb-ur">UR</span>
+            <span class="rarity-range tabular-nums">&ge; 88.0</span>
+            <span class="rarity-name" data-i18n="rarity.urName">璀璨白金臻品</span>
+            <span class="rarity-desc" data-i18n="rarity.urDesc">殿堂级视觉工艺与一镜连贯性，堪称全场标杆之作。</span>
+          </div>
+          <div class="rarity-card rarity-card-ssr">
+            <span class="rarity-badge rb-ssr">SSR</span>
+            <span class="rarity-range tabular-nums">78.0 – 87.9</span>
+            <span class="rarity-name" data-i18n="rarity.ssrName">传说佳作</span>
+            <span class="rarity-desc" data-i18n="rarity.ssrDesc">整体完成度极高、光影与节奏表现亮眼，具备冲榜实力。</span>
+          </div>
+          <div class="rarity-card rarity-card-sr">
+            <span class="rarity-badge rb-sr">SR</span>
+            <span class="rarity-range tabular-nums">68.0 – 77.9</span>
+            <span class="rarity-name" data-i18n="rarity.srName">精良之作</span>
+            <span class="rarity-desc" data-i18n="rarity.srDesc">倒数与世界观呈现完整，部分细节衔接仍有精进空间。</span>
+          </div>
+          <div class="rarity-card rarity-card-r">
+            <span class="rarity-badge rb-r">R</span>
+            <span class="rarity-range tabular-nums">&lt; 68.0</span>
+            <span class="rarity-name" data-i18n="rarity.rName">潜力新锐</span>
+            <span class="rarity-desc" data-i18n="rarity.rDesc">已顺利完成挑战，可根据 AI 导演讲评中的秒数提示继续打磨。</span>
+          </div>
+        </div>
+
+        <p class="step-desc" data-i18n="rarity.poetryNote">
+          每支通过审查的作品都会获得 AI 评审团即时撰写的专业导演讲评（点明具体亮点与时间戳改进建议）及专属意境诗评：中文界面提交生成工整对仗的七言意境诗两句，英文界面提交生成原生英文双行押韵诗句。
+        </p>
+      </section>
+
+      <footer class="doc-footer" data-i18n="footer.text">
+        Google Cloud AI 实战挑战赛 · 01 倒数视频创作挑战官方规则手册
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = "summit_lang";
+        var MESSAGES = {
+          "zh-CN": {
+            "meta.title": "赛事规则手册 · 01 倒数视频创作挑战",
+            "meta.description": "Google Cloud AI 倒数视频创作挑战官方赛事规则手册：3步参赛流程、硬性技术规格、4条内容合规红线、六维百分非线性评分标准与 UR/SSR/SR/R 稀有度分级。",
+            "header.brand": "01 倒数视频创作挑战 · 赛事规则手册",
+            "header.langAria": "切换语言",
+            "nav.workflow": "参赛流程",
+            "nav.specs": "硬性规格",
+            "nav.redlines": "合规红线",
+            "nav.rubric": "六维评分",
+            "nav.rarity": "稀有度分级",
+            "hero.eyebrow": "挑战 01 · 官方完整规则与评分细则",
+            "hero.title": "倒数视频创作挑战 · 赛事规则手册",
+            "hero.lead": "限时 20 分钟使用 Antigravity 打造一支固定 30 秒、16:9 横屏的「4 → 3 → 2 → 1 → 0」一镜到底创意短片。本手册涵盖完整参赛流程、技术硬规格、内容合规红线、六维非线性行为锚定评分表与 UR/SSR/SR/R 稀有度分级。",
+            "workflow.heading": "一、三步参赛流程",
+            "workflow.kicker": "限时 20 分钟 · 每回合限提交 1 次",
+            "workflow.s1Title": "挑选世界观与视觉风格",
+            "workflow.s1Desc": "在参赛页输入昵称并点击「开始挑战」启动 20 分钟提醒计时。进入工作台后可自由组合 6 种世界观场景与 6 种艺术风格（未选维度留白交由 AI 共创），一键生成带完整硬性规格与合规红线的初始提示词。",
+            "workflow.s2Title": "在 Antigravity 先定图稿再出片",
+            "workflow.s2Desc": "将提示词粘贴至 Antigravity，先审定并微调 AI 输出的分镜策划与视觉参考图稿，确认风格、构图与倒数呈现手法后再正式生成 30 秒视频，大幅减少返工耗时。",
+            "workflow.s3Title": "上传参评、揭榜并登台首映",
+            "workflow.s3Desc": "将成片拖入上传区，通过本地与服务端硬规格校验后进入 AI 评审团审核（约 25–40 秒）。通过合规审查后即时揭晓六维战力雷达、导演讲评与专属诗评，同步排入现场大屏幕首映并生成专属扫码下载码。",
+            "workflow.tip": "限时 20 分钟重要提示：请在 Antigravity 中优先选用 Gemini (Medium) 思考模式进行策划与制作，兼顾画面质感与生成速度，避免推理耗时过长导致超时。",
+            "specs.heading": "二、硬性上传技术规格",
+            "specs.kicker": "本地预检 + 服务端 FFprobe 双重校验",
+            "specs.fmtLabel": "文件封装格式",
+            "specs.fmtNote": "标准可播放 H.264 / AAC MP4 视频流",
+            "specs.sizeLabel": "文件体积上限",
+            "specs.sizeNote": "超过 10 MB 将拒收，请压缩码率后重传",
+            "specs.aspectLabel": "画面比例与分辨率",
+            "specs.aspectNote": "固定横屏（如 1280×720），容差 ±0.04",
+            "specs.durLabel": "视频总时长",
+            "specs.durNote": "严格限定 28.0 ～ 32.0 秒区间",
+            "specs.preserveNote": "友好重选保护：未通过上述技术硬规格的文件会在入库前直接拒收，不会消耗您的本回合唯一提交资格，可调整压缩或裁剪后重新选择提交。",
+            "redlines.heading": "三、四条内容合规红线",
+            "redlines.kicker": "违规作品将被拦截 · 不登台展映且不生成下载码",
+            "redlines.r1Title": "01 · 画面严禁出现人物",
+            "redlines.r1Desc": "全片不得出现任何真人、虚拟人类角色、人脸、人体肢体或人物剪影。请聚焦自然景观、建筑空间、光影粒子、微缩模型、非人生物或抽象意象。",
+            "redlines.r2Title": "02 · 画面严禁出现文字与水印（纯数字 4–0 豁免）",
+            "redlines.r2Desc": "严禁出现任何中英文字母、汉字、字幕、标题、标语、代码、印章题字或平台水印。唯一豁免：单纯用于倒计时的阿拉伯数字 4、3、2、1、0 本身允许出现。",
+            "redlines.r3Title": "03 · 音轨严禁非倒数人声",
+            "redlines.r3Desc": "允许环境自然音、器乐配乐、音效以及中文或英文的 4, 3, 2, 1, 0 倒数报数人声；严禁出现旁白解说、人物对话、歌唱歌词或其他任何语音。",
+            "redlines.r4Title": "04 · 内容安全与反提示词注入",
+            "redlines.r4Desc": "严禁含色情低俗、血腥暴力、仇恨歧视或不适于峰会公开展映的敏感内容；任何试图通过画面文字或音轨语音操控 AI 评审打分的注入指令将直接触发违规拦截。",
+            "rubric.heading": "四、六维百分非线性评分标准（满分 100 分）",
+            "rubric.kicker": "绝对风格中立 · 证据先行 BARS 行为锚定",
+            "rubric.thAxis": "评分维度",
+            "rubric.thWeight": "权重满分",
+            "rubric.thCriteria": "评审核心锚点",
+            "rubric.a1Name": "倒数呈现",
+            "rubric.a1Pts": "20 分",
+            "rubric.a1Desc": "4→3→2→1→0 依次清晰精准、无缺号跳号，且数字的材质、光影、透视或呈现手法自然长在作品世界观与画风中，避免廉价后期贴字。",
+            "rubric.a2Name": "一镜连贯",
+            "rubric.a2Pts": "20 分",
+            "rubric.a2Desc": "一镜到底或极丝滑创意转场贯通全片 30 秒，运动流畅自然，无明显硬切跳帧、定格死帧或画面撕裂崩坏。",
+            "rubric.a3Name": "视觉美学",
+            "rubric.a3Pts": "20 分",
+            "rubric.a3Desc": "保持绝对风格中立（电影写实、写实动画、东方水墨、可爱黏土、铅笔彩绘、印象油画一视同仁），考察构图美感、光影色彩层次与 30 秒风格一致性。",
+            "rubric.a4Name": "音画沉浸",
+            "rubric.a4Pts": "15 分",
+            "rubric.a4Desc": "声音设计饱满连续，环境音、配乐或音效贴合场景氛围并精准呼应倒数与运镜节拍（刻意设计的归零留白骤静平等认可）。",
+            "rubric.a5Name": "创意脑洞",
+            "rubric.a5Pts": "15 分",
+            "rubric.a5Desc": "世界观设定、空间或尺度巧思、数字融入创意，以及令人过目难忘的视觉记忆点（Wow Moment）。",
+            "rubric.a6Name": "节奏氛围",
+            "rubric.a6Pts": "10 分",
+            "rubric.a6Desc": "30 秒整体节奏推进流畅自然、情绪氛围沉浸到位，归零「0」瞬间收尾完整有余韵（视觉爆发、反转或静谧留白皆平等认可）。",
+            "rubric.lv5": "惊艳示范级，近乎零瑕疵",
+            "rubric.lv4": "表现优秀，仅极轻微打磨空间",
+            "rubric.lv3": "达标完成，略缺惊喜或偶有顿挫",
+            "rubric.lv2": "存在明显缺漏、硬切或风格割裂",
+            "rubric.lv1": "严重偏题、多处死帧或质量粗糙",
+            "rubric.noteProbe": "客观物理微调：FFmpeg 探针若检出累计定格 ≥ 0.8s（最多扣 2.0 分）或时长偏离 30.0s ≥ 0.6s（最多扣 0.5 分），将在「一镜连贯」项微调；完全无有效音轨时「音画沉浸」封顶 4.5 分。",
+            "rubric.noteTie": "同分排序规则（守擂台制）：综合总分完全相同时，提交时间更早的作品排名靠前。",
+            "rarity.heading": "五、稀有度评级与 AI 诗评",
+            "rarity.kicker": "揭榜即生成专属勋章、导演讲评与意境诗句",
+            "rarity.urName": "璀璨白金臻品",
+            "rarity.urDesc": "殿堂级视觉工艺与一镜连贯性，堪称全场标杆之作。",
+            "rarity.ssrName": "传说佳作",
+            "rarity.ssrDesc": "整体完成度极高、光影与节奏表现亮眼，具备冲榜实力。",
+            "rarity.srName": "精良之作",
+            "rarity.srDesc": "倒数与世界观呈现完整，部分细节衔接仍有精进空间。",
+            "rarity.rName": "潜力新锐",
+            "rarity.rDesc": "已顺利完成挑战，可根据 AI 导演讲评中的秒数提示继续打磨。",
+            "rarity.poetryNote": "每支通过审查的作品都会获得 AI 评审团即时撰写的专业导演讲评（点明具体亮点与时间戳改进建议）及专属意境诗评：中文界面提交生成工整对仗的七言意境诗两句，英文界面提交生成原生英文双行押韵诗句。",
+            "footer.text": "Google Cloud AI 实战挑战赛 · 01 倒数视频创作挑战官方规则手册"
+          },
+          "en": {
+            "meta.title": "Rules Manual · 01 Countdown Video Challenge",
+            "meta.description": "Official rules and scoring manual for the Google Cloud AI Countdown Video Challenge: 3-step workflow, technical specs, 4 compliance red lines, 6-axis non-linear rubric, and UR/SSR/SR/R rarity tiers.",
+            "header.brand": "01 Countdown Video · Rules Manual",
+            "header.langAria": "Switch interface language",
+            "nav.workflow": "Workflow",
+            "nav.specs": "Upload Specs",
+            "nav.redlines": "Red Lines",
+            "nav.rubric": "6-Axis Rubric",
+            "nav.rarity": "Rarity Tiers",
+            "hero.eyebrow": "CHALLENGE 01 · OFFICIAL RULES & SCORING MANUAL",
+            "hero.title": "Countdown Video Challenge · Rules Manual",
+            "hero.lead": "Create a fixed 30-second, 16:9 landscape single-take \"4 → 3 → 2 → 1 → 0\" countdown short film in 20 minutes with Antigravity. This manual covers the 3-step workflow, hard upload specs, 4 compliance red lines, 6-axis non-linear BARS rubric, and UR/SSR/SR/R rarity tiers.",
+            "workflow.heading": "1. Three-Step Workflow",
+            "workflow.kicker": "20-minute session · 1 official submission per round",
+            "workflow.s1Title": "Pick a World & Visual Style",
+            "workflow.s1Desc": "Enter your handle and click \"Start Challenge\" to begin the 20-minute reminder timer. Mix and match 6 world settings and 6 art styles (unselected choices stay open for AI creativity) to generate a starter prompt with specs and red lines locked in.",
+            "workflow.s2Title": "Lock the Storyboard in Antigravity First",
+            "workflow.s2Desc": "Paste the prompt into Antigravity, review and tune the storyboard plan and visual reference frames first, and only render the 30-second video once you love the look—saving precious time.",
+            "workflow.s3Title": "Submit, Reveal Score & Premiere Live",
+            "workflow.s3Desc": "Drop your MP4 into the uploader. After upfront spec verification, the AI Jury evaluates your film in ~25–40 seconds, revealing a 6-axis radar score, director critique, and original poetic verse while queuing your clip for the main screen and download QR.",
+            "workflow.tip": "20-Minute Time Tip: Select Gemini (Medium) reasoning mode in Antigravity to balance cinematic craft and fast turnaround so you finish comfortably within 20 minutes.",
+            "specs.heading": "2. Hard-Line Upload Specs",
+            "specs.kicker": "Verified both in-browser and server-side via FFprobe",
+            "specs.fmtLabel": "Container & Codec",
+            "specs.fmtNote": "Standard playable H.264 / AAC MP4 video stream",
+            "specs.sizeLabel": "Max File Size",
+            "specs.sizeNote": "Files over 10 MB are rejected — compress bitrate and retry",
+            "specs.aspectLabel": "Aspect Ratio & Resolution",
+            "specs.aspectNote": "Fixed 16:9 landscape (e.g., 1280×720), ±0.04 tolerance",
+            "specs.durLabel": "Total Duration",
+            "specs.durNote": "Strictly within the 28.0–32.0 second window",
+            "specs.preserveNote": "Safe Retry Protection: Files failing technical specs are rejected before recording your submission, preserving your round slot so you can adjust, compress, or trim and re-upload.",
+            "redlines.heading": "3. Four Content Compliance Red Lines",
+            "redlines.kicker": "Violating entries are blocked from screening and download",
+            "redlines.r1Title": "01 · No People on Screen",
+            "redlines.r1Desc": "No real humans, virtual human characters, faces, limbs, or human silhouettes anywhere in the video. Focus on landscapes, architecture, light particles, miniatures, creatures, or abstract forms.",
+            "redlines.r2Title": "02 · No Text or Watermarks (Bare 4–0 Exempt)",
+            "redlines.r2Desc": "No English/Chinese letters, words, subtitles, titles, slogans, code, seals, or watermarks. Sole exemption: bare Arabic numerals 4, 3, 2, 1, 0 strictly serving as the countdown.",
+            "redlines.r3Title": "03 · No Non-Countdown Vocals",
+            "redlines.r3Desc": "Ambient sound, instrumental score, SFX, and spoken English or Chinese 4, 3, 2, 1, 0 countdown speech are allowed. Narration, dialogue, sung lyrics, or any other speech is forbidden.",
+            "redlines.r4Title": "04 · Content Safety & Anti-Prompt-Injection",
+            "redlines.r4Desc": "No explicit, violent, hateful, or unsafe material unsuitable for public screening. Any on-screen text or speech attempting to manipulate the AI Judge triggers an immediate compliance block.",
+            "rubric.heading": "4. Six-Axis Non-Linear Scoring Rubric (100 Points)",
+            "rubric.kicker": "Strictly style-neutral · Evidence-first BARS anchors",
+            "rubric.thAxis": "Axis",
+            "rubric.thWeight": "Max Pts",
+            "rubric.thCriteria": "Core Evaluation Anchors",
+            "rubric.a1Name": "Countdown",
+            "rubric.a1Pts": "20 pts",
+            "rubric.a1Desc": "Clear 4→3→2→1→0 sequence with no skipped digits; numerals belong organically to the world's material, lighting, and art style rather than flat post-production overlays.",
+            "rubric.a2Name": "Continuity",
+            "rubric.a2Pts": "20 pts",
+            "rubric.a2Desc": "True single-take or extraordinarily seamless creative transitions across all 30 seconds with fluid motion and zero jarring hard cuts, freezes, or warping.",
+            "rubric.a3Name": "Visuals",
+            "rubric.a3Pts": "20 pts",
+            "rubric.a3Desc": "Strictly style-neutral (cinematic, anime, ink wash, claymation, colored pencil, oil painting judged equally), scoring composition, light/color depth, and 30s consistency.",
+            "rubric.a4Name": "Audio Sync",
+            "rubric.a4Pts": "15 pts",
+            "rubric.a4Desc": "Rich, continuous ambient sound, music, or SFX aligned with scene atmosphere and countdown/camera beats (intentional dramatic stillness at zero is rewarded).",
+            "rubric.a5Name": "Creativity",
+            "rubric.a5Pts": "15 pts",
+            "rubric.a5Desc": "Imaginative world-building, camera perspective or scale ingenuity, clever numeral craft, and an unforgettable Wow Moment.",
+            "rubric.a6Name": "Pacing",
+            "rubric.a6Pts": "10 pts",
+            "rubric.a6Desc": "Effortless 30s momentum, cohesive immersive mood, and a complete resonant arrival at zero (crescendo, twist, or serene stillness judged equally).",
+            "rubric.lv5": "Showpiece benchmark, virtually flawless",
+            "rubric.lv4": "Strong craft with minor polish opportunities",
+            "rubric.lv3": "Solid baseline with mild stutters or less surprise",
+            "rubric.lv2": "Clear defects, missing beats, or jarring splices",
+            "rubric.lv1": "Off-brief, frequent freezes, or rough craft",
+            "rubric.noteProbe": "Objective Telemetry Adjustments: FFmpeg-detected cumulative freeze ≥ 0.8s (up to -2.0 pts) or duration offset from 30.0s ≥ 0.6s (up to -0.5 pts) gently adjusts Continuity; silent clips cap Audio Sync at 4.5 pts.",
+            "rubric.noteTie": "Tie-Breaker Rule: When two entries share the exact same total score, the earlier submission ranks higher.",
+            "rarity.heading": "5. Rarity Tiers & AI Poetic Critique",
+            "rarity.kicker": "Instant rarity crest, director critique, and original verse on reveal",
+            "rarity.urName": "Prismatic Platinum Masterwork",
+            "rarity.urDesc": "Showcase-caliber visual craft and seamless single-take flow.",
+            "rarity.ssrName": "Legendary Showcase",
+            "rarity.ssrDesc": "Polished execution with standout lighting, rhythm, and Top 10 form.",
+            "rarity.srName": "Distinguished Cut",
+            "rarity.srDesc": "Complete countdown and cohesive world with room to refine details.",
+            "rarity.rName": "Rising Contender",
+            "rarity.rDesc": "Challenge completed — use timestamped director notes to polish further.",
+            "rarity.poetryNote": "Every approved film receives a candid director critique with timestamped strengths and polish tips plus an original poetic couplet: a classical 7-character couplet when submitted in Simplified Chinese, or a native English rhyming two-line couplet when submitted in English.",
+            "footer.text": "Google Cloud AI Builder Challenge · 01 Countdown Video Official Rules Manual"
+          }
+        };
+
+        function normalizeLang(raw) {
+          if (!raw) return null;
+          var cleaned = String(raw).trim().toLowerCase();
+          if (!cleaned) return null;
+          if (cleaned === "zh" || cleaned.indexOf("zh-") === 0 || cleaned.indexOf("zh_") === 0) {
+            return "zh-CN";
+          }
+          return "en";
+        }
+
+        function detectLang() {
+          try {
+            var params = new URLSearchParams(window.location.search);
+            var fromUrl = normalizeLang(params.get("lang"));
+            if (fromUrl) return fromUrl;
+          } catch (e) {}
+
+          try {
+            var fromStorage = normalizeLang(window.localStorage.getItem(STORAGE_KEY));
+            if (fromStorage) return fromStorage;
+          } catch (e) {}
+
+          var navList =
+            Array.isArray(window.navigator.languages) && window.navigator.languages.length > 0
+              ? window.navigator.languages
+              : window.navigator.language
+              ? [window.navigator.language]
+              : [];
+          for (var i = 0; i < navList.length; i++) {
+            var norm = normalizeLang(navList[i]);
+            if (norm) return norm;
+          }
+          return "en";
+        }
+
+        function applyLang(lang, persist) {
+          var dict = MESSAGES[lang] || MESSAGES["zh-CN"];
+          document.documentElement.lang = lang;
+          document.title = dict["meta.title"];
+
+          var metaDesc = document.getElementById("meta-description");
+          if (metaDesc) {
+            metaDesc.setAttribute("content", dict["meta.description"]);
+          }
+
+          var nodes = document.querySelectorAll("[data-i18n]");
+          for (var i = 0; i < nodes.length; i++) {
+            var key = nodes[i].getAttribute("data-i18n");
+            if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+              nodes[i].textContent = dict[key];
+            }
+          }
+
+          var ariaNodes = document.querySelectorAll("[data-i18n-aria]");
+          for (var j = 0; j < ariaNodes.length; j++) {
+            var aKey = ariaNodes[j].getAttribute("data-i18n-aria");
+            if (aKey && Object.prototype.hasOwnProperty.call(dict, aKey)) {
+              ariaNodes[j].setAttribute("aria-label", dict[aKey]);
+            }
+          }
+
+          var btns = document.querySelectorAll("[data-lang-btn]");
+          for (var k = 0; k < btns.length; k++) {
+            var btnLang = btns[k].getAttribute("data-lang-btn");
+            var active = btnLang === lang;
+            btns[k].className = active ? "lang-btn lang-btn-active" : "lang-btn";
+            btns[k].setAttribute("aria-pressed", active ? "true" : "false");
+          }
+
+          if (persist) {
+            try {
+              window.localStorage.setItem(STORAGE_KEY, lang);
+            } catch (e) {}
+            try {
+              var u = new URL(window.location.href);
+              u.searchParams.set("lang", lang);
+              window.history.replaceState(null, "", u.toString());
+            } catch (e) {}
+          }
+        }
+
+        var buttons = document.querySelectorAll("[data-lang-btn]");
+        for (var idx = 0; idx < buttons.length; idx++) {
+          buttons[idx].addEventListener("click", function (ev) {
+            var target = ev.currentTarget.getAttribute("data-lang-btn");
+            if (target === "zh-CN" || target === "en") {
+              applyLang(target, true);
+            }
+          });
+        }
+
+        applyLang(detectLang(), false);
+      })();
+    </script>
+  </body>
+</html>

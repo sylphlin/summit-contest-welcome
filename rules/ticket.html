@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      id="meta-desc"
+      name="description"
+      content="智慧派工战情室官方赛事规则手册：用纯自然语言 SOP 指挥 Gemini 完成 5 天客服智能派工，含 6 名客服团队画像、工单难点、计分规则与独立盲测题库说明。"
+    />
+    <title>赛事规则手册 · 智慧派工战情室</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-page: #f4f5f7;
+        --bg-surface: #ffffff;
+        --bg-subtle: #ebedf2;
+        --bg-ink: #090d14;
+        --border-hairline: #dce1e9;
+        --border-strong: #c2cad6;
+        --text-primary: #11161d;
+        --text-secondary: #434d5e;
+        --text-muted: #5a667a;
+        --accent-primary: #0284c7;
+        --accent-tint: #e0f2fe;
+        --accent-emerald: #047857;
+        --accent-amber: #b45309;
+        --accent-danger: #be123c;
+        --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg-page);
+      }
+
+      body {
+        margin: 0;
+        color: var(--text-primary);
+        background-color: var(--bg-page);
+        font-family: var(--font-sans);
+        font-size: 0.9375rem;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1, h2, h3, p, ul, ol {
+        margin: 0;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      code, pre {
+        font-family: var(--font-mono);
+      }
+
+      code {
+        background-color: var(--bg-subtle);
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 0.87em;
+      }
+
+      .doc-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background-color: rgba(244, 245, 247, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .doc-header-inner {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .doc-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 800;
+        font-size: 1rem;
+      }
+
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: var(--accent-primary);
+      }
+
+      .doc-header-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .doc-nav {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      .doc-nav a {
+        color: var(--text-secondary);
+        text-decoration: none;
+      }
+
+      .doc-nav a:hover {
+        color: var(--accent-primary);
+      }
+
+      .lang-switcher {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px;
+        border-radius: 999px;
+        border: 1px solid var(--border-hairline);
+        background-color: #eceff4;
+        gap: 2px;
+      }
+
+      .lang-btn {
+        border: none;
+        background: transparent;
+        color: var(--text-secondary);
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 4px 11px;
+        border-radius: 999px;
+        cursor: pointer;
+        line-height: 1.25;
+      }
+
+      .lang-btn.is-active {
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        box-shadow: 0 1px 2px rgba(17, 22, 29, 0.1);
+      }
+
+      .doc-main {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 28px 20px 64px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .hero-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 14px;
+        padding: 28px;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background-color: var(--accent-tint);
+        color: #0369a1;
+        font-size: 0.78rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .hero-title {
+        font-size: clamp(1.65rem, 3.5vw, 2.25rem);
+        font-weight: 800;
+        line-height: 1.25;
+        letter-spacing: -0.025em;
+        margin-bottom: 12px;
+      }
+
+      .hero-sub {
+        color: var(--text-secondary);
+        max-width: 740px;
+      }
+
+      .kpi-strip {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .kpi-box {
+        padding: 12px 14px;
+        border-radius: 10px;
+        background-color: var(--bg-page);
+        border: 1px solid var(--border-hairline);
+      }
+
+      .kpi-box span {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .kpi-box strong {
+        font-family: var(--font-mono);
+        font-size: 1.05rem;
+        font-weight: 800;
+      }
+
+      .section-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 14px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .section-title {
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+      }
+
+      .diagram-frame {
+        background-color: var(--bg-ink);
+        border-radius: 12px;
+        padding: 16px;
+        overflow-x: auto;
+      }
+
+      .diagram-frame svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+      }
+
+      th, td {
+        padding: 10px 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-hairline);
+        vertical-align: top;
+      }
+
+      th {
+        background-color: var(--bg-page);
+        color: var(--text-muted);
+        font-size: 0.76rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .pill {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 4px;
+        margin-right: 4px;
+        margin-bottom: 3px;
+      }
+
+      .pill-vip { background-color: #fae8ff; color: #86198f; }
+      .pill-tech { background-color: #cffafe; color: #155e75; }
+      .pill-billing { background-color: #fef3c7; color: #92400e; }
+      .pill-general { background-color: #e2e8f0; color: #334155; }
+
+      .callout {
+        padding: 14px 16px;
+        border-radius: 10px;
+        background-color: #fffbeb;
+        border: 1px solid #fde68a;
+        color: #78350f;
+        font-size: 0.88rem;
+      }
+
+      .callout-blue {
+        background-color: #f0f9ff;
+        border-color: #bae6fd;
+        color: #0c4a6e;
+      }
+
+      .clean-list {
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .example-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .example-box {
+        padding: 14px;
+        border-radius: 10px;
+        background-color: var(--bg-page);
+        border: 1px solid var(--border-hairline);
+        font-size: 0.84rem;
+      }
+
+      .example-box pre {
+        margin-top: 8px;
+        padding: 10px;
+        border-radius: 8px;
+        background-color: var(--bg-ink);
+        color: #e2e8f0;
+        font-size: 0.76rem;
+        overflow-x: auto;
+        white-space: pre-wrap;
+      }
+
+      .keyword-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .kw-chip {
+        padding: 6px 12px;
+        border-radius: 999px;
+        background-color: var(--bg-page);
+        border: 1px solid var(--border-strong);
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .doc-footer {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        padding-top: 12px;
+      }
+
+      .mt-6 { margin-top: 6px; }
+      .mt-8 { margin-top: 8px; }
+
+      @media (max-width: 720px) {
+        .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .example-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="doc-header">
+      <div class="doc-header-inner">
+        <div class="doc-brand">
+          <span class="brand-dot"></span>
+          <span data-i18n="headerBrand">智慧派工战情室 · 官方赛事规则手册</span>
+        </div>
+        <div class="doc-header-right">
+          <nav class="doc-nav" data-i18n-aria="navAria" aria-label="规则目录">
+            <a href="#flow" data-i18n="navFlow">赛制流程</a>
+            <a href="#agents" data-i18n="navAgents">客服团队</a>
+            <a href="#tickets" data-i18n="navTickets">工单说明</a>
+            <a href="#scoring" data-i18n="navScoring">计分规则</a>
+            <a href="#intel" data-i18n="navIntel">5 天工况</a>
+            <a href="#keywords" data-i18n="navKeywords">提交限制</a>
+          </nav>
+          <div class="lang-switcher" role="group" data-i18n-aria="langSwitchAria" aria-label="切换语言">
+            <button type="button" class="lang-btn is-active" data-lang-btn="zh-CN" aria-pressed="true">简中</button>
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="doc-main">
+      <section class="hero-card">
+        <div class="eyebrow" data-i18n="heroEyebrow">20 分钟限时挑战 · 零代码自然语言派工</div>
+        <h1 class="hero-title" data-i18n="heroTitle">智慧派工战情室 · 赛事规则手册</h1>
+        <p class="hero-sub">
+          <span data-i18n="heroSubPre">本挑战无需编写代码。你将用纯自然语言写下派工 SOP，交由 </span>
+          <strong>Gemini</strong>
+          <span data-i18n="heroSubPost"> 逐日阅读工单内容并分配给 6 名客服，在连续 5 天完整工作周（约 200 张工单）的调度模拟中争夺最高累计总分。</span>
+        </p>
+
+        <div class="kpi-strip tabular-nums">
+          <div class="kpi-box">
+            <span data-i18n="kpi1Label">规则格式限制</span>
+            <strong data-i18n="kpi1Val">纯自然语言 ≤ 1,000 字</strong>
+          </div>
+          <div class="kpi-box">
+            <span data-i18n="kpi2Label">练习试跑模式</span>
+            <strong data-i18n="kpi2Val">5 天练习题库（不限次）</strong>
+          </div>
+          <div class="kpi-box">
+            <span data-i18n="kpi3Label">正式盲测规模</span>
+            <strong data-i18n="kpi3Val">5 天独立官方题库（1 次）</strong>
+          </div>
+          <div class="kpi-box">
+            <span data-i18n="kpi4Label">计分与排名</span>
+            <strong data-i18n="kpi4Val">5 天累计总分</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="flow" class="section-card">
+        <h2 class="section-title" data-i18n="s1Title">1. 赛制与派工流程</h2>
+        <p>
+          <span data-i18n="s1LeadPre">为确保所有选手公平竞技，</span>
+          <strong data-i18n="s1LeadBold">Gemini 仅负责按你的自然语言 SOP 输出每日派单与执行顺序</strong>
+          <span data-i18n="s1LeadPost">；系统再统一根据工单实际耗时与规则模拟执行，自动结算每日与 5 天累计总分。</span>
+        </p>
+
+        <div class="diagram-frame">
+          <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" role="img" data-i18n-aria="svgAria" aria-label="智慧派工调度流程图">
+            <rect x="0" y="0" width="900" height="220" rx="10" fill="#090d14" />
+            <rect x="20" y="34" width="180" height="152" rx="10" fill="#101622" stroke="#222e42" stroke-width="1.5" />
+            <text x="110" y="64" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif" data-i18n="svgStep1Title">① 参赛者 SOP</text>
+            <text x="110" y="92" fill="#f3f6fb" font-size="12" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep1L1">≤ 1,000 字纯自然语言</text>
+            <text x="110" y="114" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep1L2">技能核对 / 风险隔离</text>
+            <text x="110" y="134" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep1L3">SLA 排序 / 控加班均衡</text>
+            <text x="110" y="164" fill="#fbbf24" font-size="11" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep1L4">禁止代码与伪代码</text>
+
+            <path d="M 205 110 L 245 110" stroke="#38bdf8" stroke-width="2.5" />
+            <polygon points="245,104 257,110 245,116" fill="#38bdf8" />
+
+            <rect x="260" y="34" width="200" height="152" rx="10" fill="#101622" stroke="#0284c7" stroke-width="2" />
+            <text x="360" y="64" fill="#22d3ee" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif" data-i18n="svgStep2Title">② Gemini 派单引擎</text>
+            <text x="360" y="92" fill="#f3f6fb" font-size="12" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep2L1">逐日阅读工单描述</text>
+            <text x="360" y="114" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep2L2">核对真实所需技能</text>
+            <text x="360" y="134" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep2L3">识别高耗时风险线索</text>
+            <text x="360" y="164" fill="#6ee7b7" font-size="11" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep2L4">输出派单与队列顺序</text>
+
+            <path d="M 465 110 L 505 110" stroke="#22d3ee" stroke-width="2.5" />
+            <polygon points="505,104 517,110 505,116" fill="#22d3ee" />
+
+            <rect x="520" y="24" width="180" height="104" rx="10" fill="#101622" stroke="#222e42" stroke-width="1.5" />
+            <text x="610" y="50" fill="#e879f9" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif" data-i18n="svgStep3Title">③ A1–A6 实时工作台</text>
+            <text x="610" y="76" fill="#f3f6fb" font-size="11.5" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep3L1">具备真实技能 ➔ 正常消化</text>
+            <text x="610" y="98" fill="#fbbf24" font-size="11" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep3L2">⚡ 触发隐性爆雷耗时翻倍</text>
+            <text x="610" y="116" fill="#fda4af" font-size="11" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep3L3">🔥 超 480m 进入强制加班</text>
+
+            <rect x="520" y="142" width="180" height="54" rx="8" fill="#23121b" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="5 3" />
+            <text x="610" y="165" fill="#fda4af" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgBounceL1">↩ 不会该技能 / 请假 / 漏单</text>
+            <text x="610" y="185" fill="#fecdd3" font-size="10.5" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgBounceL2">浪费 15~30m 后转交保底 A6</text>
+
+            <path d="M 705 110 L 738 110" stroke="#f59e0b" stroke-width="2.5" />
+            <polygon points="738,104 750,110 738,116" fill="#f59e0b" />
+
+            <rect x="752" y="34" width="130" height="152" rx="10" fill="#101622" stroke="#10b981" stroke-width="1.5" />
+            <text x="817" y="64" fill="#6ee7b7" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif" data-i18n="svgStep4Title">④ 累加总分</text>
+            <text x="817" y="94" fill="#f3f6fb" font-size="11.5" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep4L1">+ 基础得分</text>
+            <text x="817" y="116" fill="#6ee7b7" font-size="11" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep4L2">+ 早鸟加分</text>
+            <text x="817" y="136" fill="#fda4af" font-size="11" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep4L3">- 超时扣分</text>
+            <text x="817" y="156" fill="#fda4af" font-size="11" text-anchor="middle" font-family="Noto Sans SC, Inter, sans-serif" data-i18n="svgStep4L4">- 480m 加班</text>
+          </svg>
+        </div>
+
+        <ul class="clean-list">
+          <li>
+            <strong data-i18n="s1Bullet1Title">5 天练习试跑（不限次）</strong>
+            <span data-i18n="s1Bullet1Body">：使用固定的 5 天练习题库，覆盖常规、大促爆单、系统异常、王牌休假与极限混合 5 种工况，快速出分并提供逐日掉分诊断，方便反复调优。</span>
+          </li>
+          <li>
+            <strong data-i18n="s1Bullet2Title">5 天正式盲测（每轮限提交 1 次）</strong>
+            <span data-i18n="s1Bullet2Pre">：同样为 5 天完整工作周（约 200 单），但</span>
+            <strong data-i18n="s1Bullet2Bold">采用与试跑不同的独立官方随机种子</strong>
+            <span data-i18n="s1Bullet2Post">（日程顺序、休假人员与工单内容均不同，防止针对试跑工单作弊或过拟合）。所有参赛者正式评测共用同一套官方题库，总分登上排行榜并在现场大屏幕 100% 完整播完 5 天战局。</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="agents" class="section-card">
+        <h2 class="section-title" data-i18n="s2Title">2. 6 名客服团队（A1–A6）</h2>
+        <p data-i18n="s2Lead">
+          6 名客服的技能范围、处理效率与出勤稳定性各不相同，请合理规划分工梯队：
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thAgent">客服 ID</th>
+              <th data-i18n="thTier">定位</th>
+              <th data-i18n="thSkills">具备技能</th>
+              <th data-i18n="thCap">能力与分工画像</th>
+              <th data-i18n="thAtt">出勤特征</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong data-i18n="a1Name">王牌 A1</strong></td>
+              <td><code>ACE</code></td>
+              <td>
+                <span class="pill pill-billing">BILL</span>
+                <span class="pill pill-tech">TECH</span>
+                <span class="pill pill-vip">VIP</span>
+                <span class="pill pill-general">GEN</span>
+              </td>
+              <td data-i18n="a1Cap">全栈首席专家，处理速度全场最快，最擅长啃紧迫 SLA 急单与高优 VIP 救火；一旦被超长爆雷单卡住机会成本极高。</td>
+              <td data-i18n="a1Att">偶发临时休假（请假率团队偏高）</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="a2Name">王牌 A2</strong></td>
+              <td><code>ACE</code></td>
+              <td>
+                <span class="pill pill-billing">BILL</span>
+                <span class="pill pill-tech">TECH</span>
+                <span class="pill pill-vip">VIP</span>
+                <span class="pill pill-general">GEN</span>
+              </td>
+              <td data-i18n="a2Cap">全能主力王牌，速度仅次于 A1，适合分担大促高峰的账单与技术核心急单。</td>
+              <td data-i18n="a2Att">偶尔随机请假，略稳于 A1</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="a3Name">资深 A3</strong></td>
+              <td><code>SNR</code></td>
+              <td>
+                <span class="pill pill-billing">BILL</span>
+                <span class="pill pill-vip">VIP</span>
+                <span class="pill pill-general">GEN</span>
+              </td>
+              <td>
+                <span data-i18n="a3CapPre">账务与客户关系专家，效率稳健；</span>
+                <strong data-i18n="a3CapBold">不具备底层技术排障能力（切勿派发真实 tech 单）</strong>
+                <span data-i18n="a3CapPost">。</span>
+              </td>
+              <td data-i18n="a3Att">出勤较稳定，极少请假</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="a4Name">资深 A4</strong></td>
+              <td><code>SNR</code></td>
+              <td>
+                <span class="pill pill-tech">TECH</span>
+                <span class="pill pill-vip">VIP</span>
+                <span class="pill pill-general">GEN</span>
+              </td>
+              <td>
+                <span data-i18n="a4CapPre">技术排障骨干，擅长接口报错与崩溃定位；</span>
+                <strong data-i18n="a4CapBold">不负责账单退款核销（切勿派发真实 billing 单）</strong>
+                <span data-i18n="a4CapPost">。</span>
+              </td>
+              <td data-i18n="a4Att">出勤较稳定，极少请假</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="a5Name">专员 A5</strong></td>
+              <td><code>MID</code></td>
+              <td>
+                <span class="pill pill-billing">BILL</span>
+                <span class="pill pill-tech">TECH</span>
+                <span class="pill pill-general">GEN</span>
+              </td>
+              <td>
+                <span data-i18n="a5CapPre">中级账务与技术专员，速度中等扎实，适合常规单与风险排查单；</span>
+                <strong data-i18n="a5CapBold">无 VIP 权限（切勿派发真实 vip 单）</strong>
+                <span data-i18n="a5CapPost">。</span>
+              </td>
+              <td data-i18n="a5Att">全勤稳定，从不请假</td>
+            </tr>
+            <tr>
+              <td><strong data-i18n="a6Name">保底 A6</strong></td>
+              <td><code>JNR</code></td>
+              <td>
+                <span class="pill pill-billing">BILL</span>
+                <span class="pill pill-tech">TECH</span>
+                <span class="pill pill-vip">VIP</span>
+                <span class="pill pill-general">GEN</span>
+              </td>
+              <td data-i18n="a6Cap">全能新人与最终兜底专员，四类技能全通但速度最慢；适合隔离高风险爆雷单，同时承接所有错派退单（须防严重加班）。</td>
+              <td data-i18n="a6Att">全年全勤保底，永不缺席</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="tickets" class="section-card">
+        <h2 class="section-title" data-i18n="s3Title">3. 工单内容与两大难点</h2>
+        <p>
+          <span data-i18n="s3Lead1">每张工单包含以下可见信息：</span>
+          <code>id</code><span data-i18n="s3LeadSep1">、</span>
+          <code>user_selected_category</code><span data-i18n="s3Lead2">（用户自选分类）、</span>
+          <code>priority</code><span data-i18n="s3Lead3">（1–5 级）、</span>
+          <code>sla_deadline</code><span data-i18n="s3Lead4">（SLA 截止分钟数）与 </span>
+          <code>description</code><span data-i18n="s3Lead5">（客户问题描述）。派工时需重点应对两类情况：</span>
+        </p>
+
+        <div class="example-grid">
+          <div class="example-box">
+            <strong data-i18n="ex1Title">难点一：用户自选分类错误（约 15%–20%）</strong>
+            <pre data-i18n="ex1Json">{
+  "id": "D1_T08",
+  "user_selected_category": "general",
+  "priority": 4,
+  "sla_deadline": 145,
+  "description": "移动端提交表单偶发白屏报502，已附部分抓包日志待进一步复现"
+}</pre>
+            <p class="mt-8">
+              <span data-i18n="ex1NotePre">用户误选为 </span><code>general</code><span data-i18n="ex1NoteMid">，但真实需要 </span><strong>tech</strong><span data-i18n="ex1NotePost"> 技能。若盲信标签派给不会 tech 的 A3，将白费 15 分钟排查并退回 A6。</span>
+            </p>
+          </div>
+          <div class="example-box">
+            <strong data-i18n="ex2Title">难点二：隐性高耗时工单（实际耗时可达常态的 1.4x–3.0x）</strong>
+            <pre data-i18n="ex2Json">{
+  "id": "D3_T19",
+  "user_selected_category": "tech",
+  "priority": 3,
+  "sla_deadline": 260,
+  "description": "老旧遗留网关偶发504雪崩，现场无完整链路日志且压测极难复现"
+}</pre>
+            <p class="mt-8" data-i18n="ex2Note">
+              描述中的「老旧遗留、无完整日志、极难复现、反复重开、跨部门联调」都是高风险信号，一旦排在王牌队列头部会堵死后面所有紧迫 SLA 急单。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="scoring" class="section-card">
+        <h2 class="section-title" data-i18n="s4Title">4. 计分规则</h2>
+        <p>
+          <span data-i18n="s4LeadPre">每结案 1 张工单实时累加得分，5 天汇总得出</span>
+          <strong data-i18n="s4LeadBold">5 天累计总分</strong>
+          <span data-i18n="s4LeadPost">：</span>
+        </p>
+        <ul class="clean-list">
+          <li>
+            <strong data-i18n="s4R1Title">基础结案得分</strong>
+            <span data-i18n="s4R1Pre">：按工单优先级 </span><code>P1–P5</code>
+            <span data-i18n="s4R1Mid"> 分别获得 </span><code>120 / 170 / 230 / 320 / 440</code>
+            <span data-i18n="s4R1Post"> 分</span>
+          </li>
+          <li>
+            <strong data-i18n="s4R2Title">准时早鸟加分</strong>
+            <span data-i18n="s4R2Pre">：在 </span><code>sla_deadline</code>
+            <span data-i18n="s4R2Mid"> 前完工，拿满 100% 基础分并额外奖励最高 </span><strong>+30%</strong>
+            <span data-i18n="s4R2Post">（越早完成越高）</span>
+          </li>
+          <li>
+            <strong data-i18n="s4R3Title">SLA 超时扣分</strong>
+            <span data-i18n="s4R3Pre">：超过 </span><code>sla_deadline</code>
+            <span data-i18n="s4R3Mid"> 完工，基础分打 </span><strong data-i18n="s4R3Disc">4 折</strong>
+            <span data-i18n="s4R3Mid2">，并额外从总分扣除 </span><code data-i18n="s4R3Formula">超期分钟 × priority × 0.65</code>
+            <span data-i18n="s4R3Post">（严重超时单张会出现负分倒扣总分）</span>
+          </li>
+          <li>
+            <strong data-i18n="s4R4Title">480m 加班扣分</strong>
+            <span data-i18n="s4R4Pre">：当日工单必须全部完成，任何客服累计工时超过 </span>
+            <strong data-i18n="s4R4Bold">480 分钟</strong>
+            <span data-i18n="s4R4Mid">的部分，每分钟从总分扣除 </span>
+            <code data-i18n="s4R4Pts">4 分</code>
+          </li>
+        </ul>
+
+        <div class="callout">
+          <strong data-i18n="s4BounceTitle">错派、休假与漏派的处理规则：</strong>
+          <ul class="clean-list mt-6">
+            <li>
+              <span data-i18n="s4B1Pre">派给</span>
+              <strong data-i18n="s4B1Bold1">具备真实技能</strong>
+              <span data-i18n="s4B1Mid">的客服：正常处理（若用户原本选错标签，额外花费 </span>
+              <strong data-i18n="s4B1Bold2">6 分钟</strong>
+              <span data-i18n="s4B1Post">复核）。</span>
+            </li>
+            <li>
+              <span data-i18n="s4B2Pre">派给</span>
+              <strong data-i18n="s4B2Bold1">不具备真实技能</strong>
+              <span data-i18n="s4B2Mid">的客服：该客服耗费 </span>
+              <strong data-i18n="s4B2Bold2">15 分钟</strong>
+              <span data-i18n="s4B2Mid2">排查后无法处理，工单退回并转入 </span>
+              <strong>A6</strong>
+              <span data-i18n="s4B2Post"> 队列尾端处理。</span>
+            </li>
+            <li>
+              <span data-i18n="s4B3Pre">派给</span>
+              <strong data-i18n="s4B3Bold1">今日休假客服</strong>
+              <span data-i18n="s4B3Mid">或被</span>
+              <strong data-i18n="s4B3Bold2">遗漏未派</strong>
+              <span data-i18n="s4B3Mid2">：工单搁置 </span>
+              <strong data-i18n="s4B3Bold3">30 分钟</strong>
+              <span data-i18n="s4B3Mid3">后由主管转入 </span>
+              <strong>A6</strong>
+              <span data-i18n="s4B3Post"> 队列尾端处理。</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="callout callout-blue">
+          <strong data-i18n="s4RankTitle">排行榜排名规则：</strong>
+          <span data-i18n="s4RankPre">以 </span>
+          <strong data-i18n="s4RankBold">5 天累计总分</strong>
+          <span data-i18n="s4RankPost">由高到低排名；同分时依次比较「5 天累计 SLA 超时单数较少者」与「先提交者」胜出。</span>
+        </div>
+      </section>
+
+      <section id="intel" class="section-card">
+        <h2 class="section-title" data-i18n="s5Title">5. 5 天多工况与独立盲测说明</h2>
+        <ul class="clean-list">
+          <li>
+            <strong data-i18n="s5D1Title">常规工作日（约 30–34 单）</strong>
+            <span data-i18n="s5D1Body">：全员出勤、四类技能均衡，检验基础分类纠偏与早鸟抢分能力。</span>
+          </li>
+          <li>
+            <strong data-i18n="s5D2Title">大促爆单日（约 46–52 单）</strong>
+            <span data-i18n="s5D2Pre">：</span><code>billing</code><span data-i18n="s5D2Mid"> 与 </span><code>vip</code><span data-i18n="s5D2Post"> 急单激增，保住高优 SLA 与控制加班是关键。</span>
+          </li>
+          <li>
+            <strong data-i18n="s5D3Title">系统异常日（约 38–42 单）</strong>
+            <span data-i18n="s5D3Pre">：</span><code>tech</code><span data-i18n="s5D3Post"> 单占比超过一半，且近半工单耗时容易大幅拉长，须防误派给 A3 或堵死王牌队列。</span>
+          </li>
+          <li>
+            <strong data-i18n="s5D4Title">王牌休假日 &amp; 极限混合日（约 34–44 单）</strong>
+            <span data-i18n="s5D4Body">：A1 或 A2 临时休假，或叠加大促与高错分类比例，考验弹性降级分流。</span>
+          </li>
+          <li>
+            <strong data-i18n="s5D5Title">每日运营快报</strong>
+            <span data-i18n="s5D5Body">：系统会在每天开工时随工单附带一句简短运营快报（如大促预警、系统异常告警、减员提示），SOP 可指导 Gemini 结合当日快报动态调整派工策略。</span>
+          </li>
+        </ul>
+        <div class="callout mt-8">
+          <strong data-i18n="s5AntiTitle">防作弊与防过拟合机制：</strong>
+          <span data-i18n="s5AntiPre">试跑 5 天与正式 5 天涵盖相同的 5 种工况类型与相近工单量（分数刻度一致），但</span>
+          <strong data-i18n="s5AntiBold">正式评测使用独立的官方盲测种子</strong>
+          <span data-i18n="s5AntiPost">——第 2–5 天的工况顺序、哪位王牌休假、工单描述与错分类/高耗时位置均与试跑不同。请勿针对试跑工单硬编码单号或日期，务必撰写通用、清晰的派工规则！</span>
+        </div>
+      </section>
+
+      <section id="keywords" class="section-card">
+        <h2 class="section-title" data-i18n="s6Title">6. 提交限制与策略参考</h2>
+        <ul class="clean-list">
+          <li>
+            <strong data-i18n="s6R1Title">纯自然语言 SOP</strong>
+            <span data-i18n="s6R1Pre">：字数严格 </span><code data-i18n="s6R1Code">≤ 1,000 字</code>
+            <span data-i18n="s6R1Post">，严禁贴入 Python/JavaScript 代码、伪代码或 Markdown 代码块。</span>
+          </li>
+          <li>
+            <strong data-i18n="s6R2Title">表达越清晰、优先级越明确，Gemini 执行越稳定</strong>
+            <span data-i18n="s6R2Body">：避免模糊口号，建议直接写出判定条件与优先顺序。</span>
+          </li>
+        </ul>
+        <div class="keyword-grid">
+          <span class="kw-chip" data-i18n="kw1">语义重判真实技能</span>
+          <span class="kw-chip" data-i18n="kw2">防错派 A3/A4/A5 禁区</span>
+          <span class="kw-chip" data-i18n="kw3">高风险爆雷单隔离</span>
+          <span class="kw-chip" data-i18n="kw4">紧迫 SLA 前置排序</span>
+          <span class="kw-chip" data-i18n="kw5">王牌产能保护</span>
+          <span class="kw-chip" data-i18n="kw6">阶梯负载防 480m 加班</span>
+          <span class="kw-chip" data-i18n="kw7">A6 兜底余量预留</span>
+          <span class="kw-chip" data-i18n="kw8">大促与休假应急分流</span>
+        </div>
+      </section>
+
+      <footer class="doc-footer" data-i18n="footer">
+        智慧派工战情室 · Cloud Summit Beijing AI 挑战赛官方规则手册
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = "summit_lang";
+        var MESSAGES = {
+          "zh-CN": {
+            pageTitle: "赛事规则手册 · 智慧派工战情室",
+            metaDesc: "智慧派工战情室官方赛事规则手册：用纯自然语言 SOP 指挥 Gemini 完成 5 天客服智能派工，含 6 名客服团队画像、工单难点、计分规则与独立盲测题库说明。",
+            headerBrand: "智慧派工战情室 · 官方赛事规则手册",
+            navAria: "规则目录",
+            langSwitchAria: "切换语言",
+            navFlow: "赛制流程",
+            navAgents: "客服团队",
+            navTickets: "工单说明",
+            navScoring: "计分规则",
+            navIntel: "5 天工况",
+            navKeywords: "提交限制",
+            heroEyebrow: "20 分钟限时挑战 · 零代码自然语言派工",
+            heroTitle: "智慧派工战情室 · 赛事规则手册",
+            heroSubPre: "本挑战无需编写代码。你将用纯自然语言写下派工 SOP，交由 ",
+            heroSubPost: " 逐日阅读工单内容并分配给 6 名客服，在连续 5 天完整工作周（约 200 张工单）的调度模拟中争夺最高累计总分。",
+            kpi1Label: "规则格式限制",
+            kpi1Val: "纯自然语言 ≤ 1,000 字",
+            kpi2Label: "练习试跑模式",
+            kpi2Val: "5 天练习题库（不限次）",
+            kpi3Label: "正式盲测规模",
+            kpi3Val: "5 天独立官方题库（1 次）",
+            kpi4Label: "计分与排名",
+            kpi4Val: "5 天累计总分",
+            s1Title: "1. 赛制与派工流程",
+            s1LeadPre: "为确保所有选手公平竞技，",
+            s1LeadBold: "Gemini 仅负责按你的自然语言 SOP 输出每日派单与执行顺序",
+            s1LeadPost: "；系统再统一根据工单实际耗时与规则模拟执行，自动结算每日与 5 天累计总分。",
+            svgAria: "智慧派工调度流程图",
+            svgStep1Title: "① 参赛者 SOP",
+            svgStep1L1: "≤ 1,000 字纯自然语言",
+            svgStep1L2: "技能核对 / 风险隔离",
+            svgStep1L3: "SLA 排序 / 控加班均衡",
+            svgStep1L4: "禁止代码与伪代码",
+            svgStep2Title: "② Gemini 派单引擎",
+            svgStep2L1: "逐日阅读工单描述",
+            svgStep2L2: "核对真实所需技能",
+            svgStep2L3: "识别高耗时风险线索",
+            svgStep2L4: "输出派单与队列顺序",
+            svgStep3Title: "③ A1–A6 实时工作台",
+            svgStep3L1: "具备真实技能 ➔ 正常消化",
+            svgStep3L2: "⚡ 触发隐性爆雷耗时翻倍",
+            svgStep3L3: "🔥 超 480m 进入强制加班",
+            svgBounceL1: "↩ 不会该技能 / 请假 / 漏单",
+            svgBounceL2: "浪费 15~30m 后转交保底 A6",
+            svgStep4Title: "④ 累加总分",
+            svgStep4L1: "+ 基础得分",
+            svgStep4L2: "+ 早鸟加分",
+            svgStep4L3: "- 超时扣分",
+            svgStep4L4: "- 480m 加班",
+            s1Bullet1Title: "5 天练习试跑（不限次）",
+            s1Bullet1Body: "：使用固定的 5 天练习题库，覆盖常规、大促爆单、系统异常、王牌休假与极限混合 5 种工况，快速出分并提供逐日掉分诊断，方便反复调优。",
+            s1Bullet2Title: "5 天正式盲测（每轮限提交 1 次）",
+            s1Bullet2Pre: "：同样为 5 天完整工作周（约 200 单），但",
+            s1Bullet2Bold: "采用与试跑不同的独立官方随机种子",
+            s1Bullet2Post: "（日程顺序、休假人员与工单内容均不同，防止针对试跑工单作弊或过拟合）。所有参赛者正式评测共用同一套官方题库，总分登上排行榜并在现场大屏幕 100% 完整播完 5 天战局。",
+            s2Title: "2. 6 名客服团队（A1–A6）",
+            s2Lead: "6 名客服的技能范围、处理效率与出勤稳定性各不相同，请合理规划分工梯队：",
+            thAgent: "客服 ID",
+            thTier: "定位",
+            thSkills: "具备技能",
+            thCap: "能力与分工画像",
+            thAtt: "出勤特征",
+            a1Name: "王牌 A1",
+            a1Cap: "全栈首席专家，处理速度全场最快，最擅长啃紧迫 SLA 急单与高优 VIP 救火；一旦被超长爆雷单卡住机会成本极高。",
+            a1Att: "偶发临时休假（请假率团队偏高）",
+            a2Name: "王牌 A2",
+            a2Cap: "全能主力王牌，速度仅次于 A1，适合分担大促高峰的账单与技术核心急单。",
+            a2Att: "偶尔随机请假，略稳于 A1",
+            a3Name: "资深 A3",
+            a3CapPre: "账务与客户关系专家，效率稳健；",
+            a3CapBold: "不具备底层技术排障能力（切勿派发真实 tech 单）",
+            a3CapPost: "。",
+            a3Att: "出勤较稳定，极少请假",
+            a4Name: "资深 A4",
+            a4CapPre: "技术排障骨干，擅长接口报错与崩溃定位；",
+            a4CapBold: "不负责账单退款核销（切勿派发真实 billing 单）",
+            a4CapPost: "。",
+            a4Att: "出勤较稳定，极少请假",
+            a5Name: "专员 A5",
+            a5CapPre: "中级账务与技术专员，速度中等扎实，适合常规单与风险排查单；",
+            a5CapBold: "无 VIP 权限（切勿派发真实 vip 单）",
+            a5CapPost: "。",
+            a5Att: "全勤稳定，从不请假",
+            a6Name: "保底 A6",
+            a6Cap: "全能新人与最终兜底专员，四类技能全通但速度最慢；适合隔离高风险爆雷单，同时承接所有错派退单（须防严重加班）。",
+            a6Att: "全年全勤保底，永不缺席",
+            s3Title: "3. 工单内容与两大难点",
+            s3Lead1: "每张工单包含以下可见信息：",
+            s3LeadSep1: "、",
+            s3Lead2: "（用户自选分类）、",
+            s3Lead3: "（1–5 级）、",
+            s3Lead4: "（SLA 截止分钟数）与 ",
+            s3Lead5: "（客户问题描述）。派工时需重点应对两类情况：",
+            ex1Title: "难点一：用户自选分类错误（约 15%–20%）",
+            ex1Json: '{\n  "id": "D1_T08",\n  "user_selected_category": "general",\n  "priority": 4,\n  "sla_deadline": 145,\n  "description": "移动端提交表单偶发白屏报502，已附部分抓包日志待进一步复现"\n}',
+            ex1NotePre: "用户误选为 ",
+            ex1NoteMid: "，但真实需要 ",
+            ex1NotePost: " 技能。若盲信标签派给不会 tech 的 A3，将白费 15 分钟排查并退回 A6。",
+            ex2Title: "难点二：隐性高耗时工单（实际耗时可达常态的 1.4x–3.0x）",
+            ex2Json: '{\n  "id": "D3_T19",\n  "user_selected_category": "tech",\n  "priority": 3,\n  "sla_deadline": 260,\n  "description": "老旧遗留网关偶发504雪崩，现场无完整链路日志且压测极难复现"\n}',
+            ex2Note: "描述中的「老旧遗留、无完整日志、极难复现、反复重开、跨部门联调」都是高风险信号，一旦排在王牌队列头部会堵死后面所有紧迫 SLA 急单。",
+            s4Title: "4. 计分规则",
+            s4LeadPre: "每结案 1 张工单实时累加得分，5 天汇总得出",
+            s4LeadBold: "5 天累计总分",
+            s4LeadPost: "：",
+            s4R1Title: "基础结案得分",
+            s4R1Pre: "：按工单优先级 ",
+            s4R1Mid: " 分别获得 ",
+            s4R1Post: " 分",
+            s4R2Title: "准时早鸟加分",
+            s4R2Pre: "：在 ",
+            s4R2Mid: " 前完工，拿满 100% 基础分并额外奖励最高 ",
+            s4R2Post: "（越早完成越高）",
+            s4R3Title: "SLA 超时扣分",
+            s4R3Pre: "：超过 ",
+            s4R3Mid: " 完工，基础分打 ",
+            s4R3Disc: "4 折",
+            s4R3Mid2: "，并额外从总分扣除 ",
+            s4R3Formula: "超期分钟 × priority × 0.65",
+            s4R3Post: "（严重超时单张会出现负分倒扣总分）",
+            s4R4Title: "480m 加班扣分",
+            s4R4Pre: "：当日工单必须全部完成，任何客服累计工时超过 ",
+            s4R4Bold: "480 分钟",
+            s4R4Mid: "的部分，每分钟从总分扣除 ",
+            s4R4Pts: "4 分",
+            s4BounceTitle: "错派、休假与漏派的处理规则：",
+            s4B1Pre: "派给",
+            s4B1Bold1: "具备真实技能",
+            s4B1Mid: "的客服：正常处理（若用户原本选错标签，额外花费 ",
+            s4B1Bold2: "6 分钟",
+            s4B1Post: "复核）。",
+            s4B2Pre: "派给",
+            s4B2Bold1: "不具备真实技能",
+            s4B2Mid: "的客服：该客服耗费 ",
+            s4B2Bold2: "15 分钟",
+            s4B2Mid2: "排查后无法处理，工单退回并转入 ",
+            s4B2Post: " 队列尾端处理。",
+            s4B3Pre: "派给",
+            s4B3Bold1: "今日休假客服",
+            s4B3Mid: "或被",
+            s4B3Bold2: "遗漏未派",
+            s4B3Mid2: "：工单搁置 ",
+            s4B3Bold3: "30 分钟",
+            s4B3Mid3: "后由主管转入 ",
+            s4B3Post: " 队列尾端处理。",
+            s4RankTitle: "排行榜排名规则：",
+            s4RankPre: "以 ",
+            s4RankBold: "5 天累计总分",
+            s4RankPost: "由高到低排名；同分时依次比较「5 天累计 SLA 超时单数较少者」与「先提交者」胜出。",
+            s5Title: "5. 5 天多工况与独立盲测说明",
+            s5D1Title: "常规工作日（约 30–34 单）",
+            s5D1Body: "：全员出勤、四类技能均衡，检验基础分类纠偏与早鸟抢分能力。",
+            s5D2Title: "大促爆单日（约 46–52 单）",
+            s5D2Pre: "：",
+            s5D2Mid: " 与 ",
+            s5D2Post: " 急单激增，保住高优 SLA 与控制加班是关键。",
+            s5D3Title: "系统异常日（约 38–42 单）",
+            s5D3Pre: "：",
+            s5D3Post: " 单占比超过一半，且近半工单耗时容易大幅拉长，须防误派给 A3 或堵死王牌队列。",
+            s5D4Title: "王牌休假日 & 极限混合日（约 34–44 单）",
+            s5D4Body: "：A1 或 A2 临时休假，或叠加大促与高错分类比例，考验弹性降级分流。",
+            s5D5Title: "每日运营快报",
+            s5D5Body: "：系统会在每天开工时随工单附带一句简短运营快报（如大促预警、系统异常告警、减员提示），SOP 可指导 Gemini 结合当日快报动态调整派工策略。",
+            s5AntiTitle: "防作弊与防过拟合机制：",
+            s5AntiPre: "试跑 5 天与正式 5 天涵盖相同的 5 种工况类型与相近工单量（分数刻度一致），但",
+            s5AntiBold: "正式评测使用独立的官方盲测种子",
+            s5AntiPost: "——第 2–5 天的工况顺序、哪位王牌休假、工单描述与错分类/高耗时位置均与试跑不同。请勿针对试跑工单硬编码单号或日期，务必撰写通用、清晰的派工规则！",
+            s6Title: "6. 提交限制与策略参考",
+            s6R1Title: "纯自然语言 SOP",
+            s6R1Pre: "：字数严格 ",
+            s6R1Code: "≤ 1,000 字",
+            s6R1Post: "，严禁贴入 Python/JavaScript 代码、伪代码或 Markdown 代码块。",
+            s6R2Title: "表达越清晰、优先级越明确，Gemini 执行越稳定",
+            s6R2Body: "：避免模糊口号，建议直接写出判定条件与优先顺序。",
+            kw1: "语义重判真实技能",
+            kw2: "防错派 A3/A4/A5 禁区",
+            kw3: "高风险爆雷单隔离",
+            kw4: "紧迫 SLA 前置排序",
+            kw5: "王牌产能保护",
+            kw6: "阶梯负载防 480m 加班",
+            kw7: "A6 兜底余量预留",
+            kw8: "大促与休假应急分流",
+            footer: "智慧派工战情室 · Cloud Summit Beijing AI 挑战赛官方规则手册"
+          },
+          "en": {
+            pageTitle: "Rules Manual · Smart Ticket Dispatcher Arena",
+            metaDesc: "Official rules manual for Smart Ticket Dispatcher Arena: write a plain natural-language SOP to guide Gemini across a 5-day support dispatch simulation.",
+            headerBrand: "Smart Ticket Dispatcher Arena · Official Rules",
+            navAria: "Rules navigation",
+            langSwitchAria: "Switch language",
+            navFlow: "Flow",
+            navAgents: "Agents",
+            navTickets: "Tickets",
+            navScoring: "Scoring",
+            navIntel: "5-Day Scenarios",
+            navKeywords: "Limits",
+            heroEyebrow: "20-Min Timed Challenge · Zero-Code Natural-Language Dispatch",
+            heroTitle: "Smart Ticket Dispatcher Arena · Rules Manual",
+            heroSubPre: "No coding required. Write a plain natural-language Dispatch SOP for ",
+            heroSubPost: " to read support tickets day by day and assign them across 6 agents over a 5-day workweek (~200 tickets) to maximize your cumulative total score.",
+            kpi1Label: "SOP Format Limit",
+            kpi1Val: "Plain Text ≤ 1,000 chars",
+            kpi2Label: "Practice Dry Run",
+            kpi2Val: "5-Day Training (Unlimited)",
+            kpi3Label: "Official Blind Test",
+            kpi3Val: "5-Day Official Seed (1×)",
+            kpi4Label: "Scoring & Rank",
+            kpi4Val: "5-Day Cumulative Total",
+            s1Title: "1. Format & Dispatch Pipeline",
+            s1LeadPre: "To keep competition 100% fair, ",
+            s1LeadBold: "Gemini strictly outputs daily agent assignments and queue order based on your SOP",
+            s1LeadPost: "; the deterministic physics simulator then executes every ticket and settles daily and 5-day scores.",
+            svgAria: "Smart Ticket Dispatcher workflow diagram",
+            svgStep1Title: "① Participant SOP",
+            svgStep1L1: "≤ 1,000 chars plain text",
+            svgStep1L2: "Skill triage / Risk isolation",
+            svgStep1L3: "SLA order / Overtime balance",
+            svgStep1L4: "No code or pseudocode",
+            svgStep2Title: "② Gemini Dispatcher",
+            svgStep2L1: "Reads daily descriptions",
+            svgStep2L2: "Verifies true required skill",
+            svgStep2L3: "Flags blowup risk cues",
+            svgStep2L4: "Outputs queues & order",
+            svgStep3Title: "③ A1–A6 Workstations",
+            svgStep3L1: "Has true skill ➔ Normal run",
+            svgStep3L2: "⚡ Hidden blowup multiplies time",
+            svgStep3L3: "🔥 Past 480m = forced overtime",
+            svgBounceL1: "↩ Missing skill / Leave / Omitted",
+            svgBounceL2: "15–30m wasted, routed to A6",
+            svgStep4Title: "④ Total Score",
+            svgStep4L1: "+ Base reward",
+            svgStep4L2: "+ Early bonus",
+            svgStep4L3: "- SLA penalty",
+            svgStep4L4: "- 480m overtime",
+            s1Bullet1Title: "5-Day Practice Dry Run (Unlimited)",
+            s1Bullet1Body: ": Uses a fixed 5-day practice suite covering Normal, Promo Surge, System Outage, Ace on Leave, and Extreme Hybrid with day-by-day loss diagnostics for rapid iteration.",
+            s1Bullet2Title: "5-Day Official Blind Test (1 Submission per Round)",
+            s1Bullet2Pre: ": Also a full 5-day workweek (~200 tickets), but ",
+            s1Bullet2Bold: "uses an independent official random seed",
+            s1Bullet2Post: " (different day order, leave schedule, and tickets to prevent overfitting). Every competitor is evaluated on the exact same blind test, with full 5-day replay on the big screen.",
+            s2Title: "2. The 6-Agent Support Team (A1–A6)",
+            s2Lead: "Each agent has distinct skills, speed tiers, and attendance stability—plan your routing tiers carefully:",
+            thAgent: "Agent",
+            thTier: "Tier",
+            thSkills: "Skills",
+            thCap: "Capability Profile",
+            thAtt: "Attendance",
+            a1Name: "Ace A1",
+            a1Cap: "Fastest full-stack specialist on the floor; ideal for tight-SLA urgent cases and VIP fires. Huge opportunity cost if clogged by a blowup ticket.",
+            a1Att: "Occasional sudden leave (highest absence rate)",
+            a2Name: "Ace A2",
+            a2Cap: "All-around powerhouse second only to A1 in speed; excels at sharing core billing and tech rush queues during promo peaks.",
+            a2Att: "Occasional random leave, steadier than A1",
+            a3Name: "Senior A3",
+            a3CapPre: "Steady billing & VIP customer relations specialist; ",
+            a3CapBold: "lacks tech debugging skills (NEVER assign real tech tickets)",
+            a3CapPost: ".",
+            a3Att: "Reliable attendance, rarely absent",
+            a4Name: "Senior A4",
+            a4CapPre: "Senior technical engineer for API errors & crashes; ",
+            a4CapBold: "does not handle billing refunds (NEVER assign real billing tickets)",
+            a4CapPost: ".",
+            a4Att: "Reliable attendance, rarely absent",
+            a5Name: "Agent A5",
+            a5CapPre: "Solid mid-tier billing & tech specialist suited for routine and risky investigation tickets; ",
+            a5CapBold: "no VIP access (NEVER assign real vip tickets)",
+            a5CapPost: ".",
+            a5Att: "100% attendance, never absent",
+            a6Name: "Fallback A6",
+            a6Cap: "Full-skill junior generalist and safety-net fallback pool; slowest speed, suited for isolating blowups and absorbing bounced tickets (watch overtime!).",
+            a6Att: "100% attendance year-round",
+            s3Title: "3. Ticket Payload & Two Key Traps",
+            s3Lead1: "Each ticket exposes: ",
+            s3LeadSep1: ", ",
+            s3Lead2: " (user-selected tag), ",
+            s3Lead3: " (1–5), ",
+            s3Lead4: " (SLA cutoff in min), and ",
+            s3Lead5: " (customer issue text). Watch out for two core challenges:",
+            ex1Title: "Trap 1: Misclassified User Tags (~15%–20%)",
+            ex1Json: '{\n  "id": "D1_T08",\n  "user_selected_category": "general",\n  "priority": 4,\n  "sla_deadline": 145,\n  "description": "Mobile form submission intermittently hits blank screen with 502 error; partial packet capture attached"\n}',
+            ex1NotePre: "User tagged ",
+            ex1NoteMid: ", but the true required skill is ",
+            ex1NotePost: ". Blindly assigning this to A3 (no tech) wastes 15 min and bounces to A6.",
+            ex2Title: "Trap 2: Hidden High-Effort Blowups (1.4×–3.0× effort)",
+            ex2Json: '{\n  "id": "D3_T19",\n  "user_selected_category": "tech",\n  "priority": 3,\n  "sla_deadline": 260,\n  "description": "Legacy gateway suffers intermittent 504 cascade outages; missing end-to-end trace logs and hard to reproduce"\n}',
+            ex2Note: "Cues like legacy systems, missing logs, hard to reproduce, reopened tickets, or cross-team debugging warn of huge effort—keep them off Ace queues.",
+            s4Title: "4. Scoring Formula",
+            s4LeadPre: "Every completed ticket updates your score live, summed into the ",
+            s4LeadBold: "5-Day Cumulative Total",
+            s4LeadPost: ":",
+            s4R1Title: "Base Completion Reward",
+            s4R1Pre: ": Priorities ",
+            s4R1Mid: " award ",
+            s4R1Post: " pts respectively",
+            s4R2Title: "Early-Bird Efficiency Bonus",
+            s4R2Pre: ": Finish before ",
+            s4R2Mid: " to earn 100% base reward plus up to ",
+            s4R2Post: " (earlier = higher bonus)",
+            s4R3Title: "SLA Breach Penalty",
+            s4R3Pre: ": Finish after ",
+            s4R3Mid: " and base reward drops to ",
+            s4R3Disc: "40%",
+            s4R3Mid2: ", minus ",
+            s4R3Formula: "overtime_min × priority × 0.65",
+            s4R3Post: " (severe breaches yield negative points)",
+            s4R4Title: "480m Overtime Penalty",
+            s4R4Pre: ": All tickets must finish each day; every minute any agent works past ",
+            s4R4Bold: "480 min",
+            s4R4Mid: " deducts ",
+            s4R4Pts: "4 pts/min",
+            s4BounceTitle: "Misroute, Leave & Omission Physics:",
+            s4B1Pre: "Assigned to an agent ",
+            s4B1Bold1: "with the true skill",
+            s4B1Mid: ": handled normally (adds ",
+            s4B1Bold2: "6 min",
+            s4B1Post: " verification if user tag was wrong).",
+            s4B2Pre: "Assigned to an agent ",
+            s4B2Bold1: "without the true skill",
+            s4B2Mid: ": agent wastes ",
+            s4B2Bold2: "15 min",
+            s4B2Mid2: " inspecting, then bounces the ticket to ",
+            s4B2Post: "'s tail queue.",
+            s4B3Pre: "Assigned to an ",
+            s4B3Bold1: "on-leave agent",
+            s4B3Mid: " or ",
+            s4B3Bold2: "omitted",
+            s4B3Mid2: ": ticket sits unattended for ",
+            s4B3Bold3: "30 min",
+            s4B3Mid3: ", then supervisor routes it to ",
+            s4B3Post: "'s tail queue.",
+            s4RankTitle: "Leaderboard Tie-Breaking: ",
+            s4RankPre: "Ranked highest to lowest by ",
+            s4RankBold: "5-Day Cumulative Total",
+            s4RankPost: "; ties break by fewer total SLA breaches, then earlier submission time.",
+            s5Title: "5. 5-Day Stress Archetypes & Blind Test",
+            s5D1Title: "Normal Workday (~30–34 tickets)",
+            s5D1Body: ": Full roster and balanced mix—tests triage accuracy and early-bird capture.",
+            s5D2Title: "Promo Surge (~46–52 tickets)",
+            s5D2Pre: ": ",
+            s5D2Mid: " and ",
+            s5D2Post: " urgent tickets spike—protect high-priority SLAs and prevent overtime.",
+            s5D3Title: "System Outage (~38–42 tickets)",
+            s5D3Pre: ": Over half are ",
+            s5D3Post: " tickets with high blowup risk—avoid bouncing to A3 or clogging Ace lanes.",
+            s5D4Title: "Ace on Leave & Extreme Hybrid (~34–44 tickets)",
+            s5D4Body: ": A1 or A2 takes sudden leave, or stacks with a promo encore & high misclass rate—tests resilient fallback routing.",
+            s5D5Title: "Daily Operational Memo",
+            s5D5Body: ": Each day includes a brief operational memo (promo alert, outage warning, leave notice); your SOP can tell Gemini to adapt dynamically.",
+            s5AntiTitle: "Anti-Overfitting & Fairness: ",
+            s5AntiPre: "Practice and Official runs share the same 5 operational archetypes and score scale, but ",
+            s5AntiBold: "official evaluation uses an independent blind seed",
+            s5AntiPost: "—Days 2–5 order, which Ace is out, descriptions, and blowups all differ. Never hardcode practice IDs or days; write general, rock-solid rules!",
+            s6Title: "6. Submission Limits & Strategy Ideas",
+            s6R1Title: "Plain Natural-Language SOP",
+            s6R1Pre: ": Strictly ",
+            s6R1Code: "≤ 1,000 chars",
+            s6R1Post: "; Python/JS code, pseudocode, and Markdown code blocks are forbidden.",
+            s6R2Title: "Clearer rules & explicit priorities yield steadier Gemini execution",
+            s6R2Body: ": Skip vague slogans—state concrete classification rules, risk cues, and queue priorities.",
+            kw1: "Semantic Skill Re-Triage",
+            kw2: "A3/A4/A5 Skill Guardrails",
+            kw3: "Blowup Risk Isolation",
+            kw4: "Tight-SLA Priority Ordering",
+            kw5: "Ace Capacity Protection",
+            kw6: "480m Overtime Balancing",
+            kw7: "A6 Safety-Net Buffer",
+            kw8: "Promo & Leave Playbooks",
+            footer: "Smart Ticket Dispatcher Arena · Cloud Summit Beijing Official Rules Manual"
+          }
+        };
+
+        function normalizeLang(raw) {
+          if (!raw) return "en";
+          var c = String(raw).trim().toLowerCase().replace("_", "-");
+          return c.indexOf("zh") === 0 ? "zh-CN" : "en";
+        }
+
+        function detectLang() {
+          try {
+            var q = new URLSearchParams(window.location.search).get("lang");
+            if (q && q.trim()) return normalizeLang(q);
+          } catch (e) {}
+          try {
+            var saved = window.localStorage.getItem(STORAGE_KEY);
+            if (saved && saved.trim()) return normalizeLang(saved);
+          } catch (e) {}
+          var list = Array.isArray(navigator.languages) ? navigator.languages : [];
+          for (var i = 0; i < list.length; i++) {
+            if (list[i]) return normalizeLang(list[i]);
+          }
+          if (navigator.language) return normalizeLang(navigator.language);
+          return "en";
+        }
+
+        function applyLang(code, persist) {
+          var norm = normalizeLang(code);
+          var dict = MESSAGES[norm] || MESSAGES["zh-CN"];
+          document.documentElement.lang = norm;
+          document.title = dict.pageTitle;
+          var metaDesc = document.getElementById("meta-desc");
+          if (metaDesc) metaDesc.setAttribute("content", dict.metaDesc);
+
+          var nodes = document.querySelectorAll("[data-i18n]");
+          for (var i = 0; i < nodes.length; i++) {
+            var k = nodes[i].getAttribute("data-i18n");
+            if (k && Object.prototype.hasOwnProperty.call(dict, k)) {
+              nodes[i].textContent = dict[k];
+            }
+          }
+
+          var ariaNodes = document.querySelectorAll("[data-i18n-aria]");
+          for (var j = 0; j < ariaNodes.length; j++) {
+            var ak = ariaNodes[j].getAttribute("data-i18n-aria");
+            if (ak && Object.prototype.hasOwnProperty.call(dict, ak)) {
+              ariaNodes[j].setAttribute("aria-label", dict[ak]);
+            }
+          }
+
+          var btns = document.querySelectorAll("[data-lang-btn]");
+          for (var b = 0; b < btns.length; b++) {
+            var isActive = btns[b].getAttribute("data-lang-btn") === norm;
+            btns[b].classList.toggle("is-active", isActive);
+            btns[b].setAttribute("aria-pressed", isActive ? "true" : "false");
+          }
+
+          if (persist) {
+            try {
+              window.localStorage.setItem(STORAGE_KEY, norm);
+            } catch (e) {}
+            try {
+              var u = new URL(window.location.href);
+              if (u.searchParams.has("lang")) {
+                u.searchParams.set("lang", norm);
+                window.history.replaceState(null, "", u.toString());
+              }
+            } catch (e) {}
+          }
+        }
+
+        var buttons = document.querySelectorAll("[data-lang-btn]");
+        for (var idx = 0; idx < buttons.length; idx++) {
+          buttons[idx].addEventListener("click", function (evt) {
+            var targetLang = evt.currentTarget.getAttribute("data-lang-btn");
+            if (targetLang) applyLang(targetLang, true);
+          });
+        }
+
+        applyLang(detectLang(), false);
+      })();
+    </script>
+  </body>
+</html>
