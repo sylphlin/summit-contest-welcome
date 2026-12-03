@@ -2,9 +2,9 @@
 
 Zero-build-dependency static kiosk welcome portal for the three interactive Google Cloud AI booth challenges:
 
-1. **Countdown Video Challenge** (`video`) — Generative video directing with 6-axis AI review & UR rarity crest.
-2. **AI Dino Grid Arena** (`dino`) — Grid strategy arena against four tiers of AI rivals with coins, gems, and `+15` meteor drops.
-3. **Smart Ticket Dispatcher** (`ticket`) — Real-time Gemini dispatcher hub catching misclassified tickets across four queues and six workers.
+1. **Precision Dispatch: AI Smart Routing** (`ticket`) — Real-time Gemini dispatcher hub catching misclassified tickets across four queues and six workers.
+2. **Spark to Screen: AI Short Film Challenge** (`video`) — Generative short film directing with 6-axis AI review & UR rarity crest.
+3. **Dino Treasure Hunt: AI Grid Arena** (`dino`) — Grid strategy arena against four tiers of AI rivals with coins, gems, and `+15` meteor drops.
 
 ## Features
 
@@ -35,9 +35,9 @@ Edit `config.json` without changing any HTML/JS code:
 ```json
 {
   "challenges": {
+    "ticket": { "url": "https://your-ticket-service.run.app" },
     "video": { "url": "https://your-video-service.run.app" },
-    "dino": { "url": "https://your-dino-service.run.app" },
-    "ticket": { "url": "https://your-ticket-service.run.app" }
+    "dino": { "url": "https://your-dino-service.run.app" }
   }
 }
 ```

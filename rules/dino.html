@@ -6,9 +6,9 @@
     <meta
       id="meta-description"
       name="description"
-      content="AI 恐龙棋盘资源大逃杀官方赛事规则手册：21×21 对称赛场、480 分资源池、同格低分逆袭机制、8 只官方 AI 强度阶梯与 Python Decision API 接口规格。"
+      content="小恐龙夺宝：AI 棋盘竞技官方赛事规则手册：21×21 对称赛场、480 分资源池、同格低分逆袭机制、8 只官方 AI 强度阶梯与 Python Decision API 接口规格。"
     />
-    <title>赛事规则手册 · AI 恐龙棋盘资源大逃杀</title>
+    <title>赛事规则手册 · 小恐龙夺宝：AI 棋盘竞技</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -192,6 +192,23 @@
       .doc-hero {
         padding-bottom: 32px;
         border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .doc-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 12px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background-color: var(--accent-gold-tint);
+        border: 1px solid rgba(180, 123, 0, 0.28);
+        color: var(--accent-gold);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
       }
 
       .doc-hero h1 {
@@ -619,7 +636,7 @@
   <body>
     <header class="doc-header">
       <div class="doc-header-inner">
-        <a class="doc-brand" href="#top" data-i18n="brand">AI 恐龙棋盘资源大逃杀</a>
+        <a class="doc-brand" href="#top" data-i18n="brand">03 小恐龙夺宝：AI 棋盘竞技</a>
         <div class="doc-header-right">
           <nav class="doc-nav" data-i18n-aria="navAria" aria-label="规则目录导航">
             <a href="#arena" data-i18n="navArena">赛场格局</a>
@@ -638,7 +655,8 @@
 
     <main id="top" class="doc-main">
       <section class="doc-hero">
-        <h1 data-i18n="heroTitle">用 Python 决策算法，称霸 21×21 恐龙竞技场</h1>
+        <p class="doc-eyebrow" data-i18n="heroEyebrow">挑战 03 · 官方赛事规则手册</p>
+        <h1 data-i18n="heroTitle">小恐龙夺宝：用 Python 算法称霸 21×21 竞技场</h1>
         <p class="doc-hero-lead" data-i18n="heroLead">
           这不是一场拼手速的游戏。你需要编写一个每回合运行的 Python 决策函数，指挥中央的耀金色小恐龙在 100 回合内避开障碍、应对 8 只官方 AI 对手，夺下全场最高的累计资源总分。
         </p>
@@ -952,7 +970,7 @@
       </section>
 
       <footer class="doc-footer">
-        <span data-i18n="footerLeft">AI 恐龙棋盘资源大逃杀 · 官方赛事规则手册</span>
+        <span data-i18n="footerLeft">03 小恐龙夺宝：AI 棋盘竞技 · 官方赛事规则手册</span>
         <span data-i18n="footerRight">祝你 100 回合旗开得胜</span>
       </footer>
     </main>
@@ -962,9 +980,9 @@
         var PACKS = {
           "zh-CN": {
             htmlLang: "zh-CN",
-            title: "赛事规则手册 · AI 恐龙棋盘资源大逃杀",
-            metaDesc: "AI 恐龙棋盘资源大逃杀官方赛事规则手册：21×21 对称赛场、480 分资源池、同格低分逆袭机制、8 只官方 AI 强度阶梯与 Python Decision API 接口规格。",
-            brand: "AI 恐龙棋盘资源大逃杀",
+            title: "赛事规则手册 · 小恐龙夺宝：AI 棋盘竞技",
+            metaDesc: "小恐龙夺宝：AI 棋盘竞技官方赛事规则手册：21×21 对称赛场、480 分资源池、同格低分逆袭机制、8 只官方 AI 强度阶梯与 Python Decision API 接口规格。",
+            brand: "03 小恐龙夺宝：AI 棋盘竞技",
             navAria: "规则目录导航",
             langAria: "切换语言",
             navArena: "赛场格局",
@@ -972,7 +990,8 @@
             navOpponents: "8 只 AI 情报",
             navApi: "代码接口",
             navStrategy: "策略灵感",
-            heroTitle: "用 Python 决策算法，称霸 21×21 恐龙竞技场",
+            heroEyebrow: "挑战 03 · 官方赛事规则手册",
+            heroTitle: "小恐龙夺宝：用 Python 算法称霸 21×21 竞技场",
             heroLead: "这不是一场拼手速的游戏。你需要编写一个每回合运行的 Python 决策函数，指挥中央的耀金色小恐龙在 100 回合内避开障碍、应对 8 只官方 AI 对手，夺下全场最高的累计资源总分。",
             factScaleLabel: "对战规模",
             factScaleValue: "1 玩家 vs 8 AI",
@@ -1122,14 +1141,14 @@
             tac7Hint: "领先时绕开低分对手防被截胡",
             tac8Name: "声东击西策略",
             tac8Hint: "趁众人抢空投时反向扫光蓝宝石",
-            footerLeft: "AI 恐龙棋盘资源大逃杀 · 官方赛事规则手册",
+            footerLeft: "03 小恐龙夺宝：AI 棋盘竞技 · 官方赛事规则手册",
             footerRight: "祝你 100 回合旗开得胜"
           },
           "en": {
             htmlLang: "en",
-            title: "Rules Manual · AI Dino Grid Arena",
-            metaDesc: "Official rules manual for AI Dino Grid Arena: 21×21 symmetric arena, fixed 480-point pool, low-score tiebreaker, 8 tiered AI opponents, and Python Decision API specification.",
-            brand: "AI Dino Grid Arena",
+            title: "Rules Manual · Dino Treasure Hunt: AI Grid Arena",
+            metaDesc: "Official rules manual for Dino Treasure Hunt: AI Grid Arena — 21×21 symmetric arena, fixed 480-point pool, low-score tiebreaker, 8 tiered AI opponents, and Python Decision API specification.",
+            brand: "03 Dino Treasure Hunt: AI Grid Arena",
             navAria: "Rules table of contents",
             langAria: "Switch language",
             navArena: "Arena Layout",
@@ -1137,7 +1156,8 @@
             navOpponents: "8 AI Rivals",
             navApi: "API Spec",
             navStrategy: "Strategy Ideas",
-            heroTitle: "Write a Python Decision API to dominate the 21×21 Dino Arena",
+            heroEyebrow: "CHALLENGE 03 · OFFICIAL RULES MANUAL",
+            heroTitle: "Dino Treasure Hunt: Dominate the 21×21 AI Grid Arena with Python",
             heroLead: "This is a battle of algorithms, not reflexes. Write a per-turn Python decision function to guide your Radiant Gold Dino from the center across 100 rounds, weaving around walls and outscoring 8 official AI rivals.",
             factScaleLabel: "Match Scale",
             factScaleValue: "1 Player vs 8 AI",
@@ -1287,7 +1307,7 @@
             tac7Hint: "Avoid lower-score rivals when ahead",
             tac8Name: "Counter-Sweep",
             tac8Hint: "Harvest gems while rivals crowd a meteor",
-            footerLeft: "AI Dino Grid Arena · Official Rules Manual",
+            footerLeft: "03 Dino Treasure Hunt: AI Grid Arena · Official Rules Manual",
             footerRight: "Good luck across all 100 rounds"
           }
         };

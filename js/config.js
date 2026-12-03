@@ -5,19 +5,19 @@
 
 const FALLBACK_CONFIG = Object.freeze({
   challenges: {
+    ticket: {
+      url: "https://beijing-ticket-dispatcher-184444208469.asia-east1.run.app",
+    },
     video: {
       url: "https://beijing-countdown-challenge-184444208469.asia-east1.run.app",
     },
     dino: {
       url: "https://beijing-dino-arena-184444208469.asia-east1.run.app",
     },
-    ticket: {
-      url: "https://beijing-ticket-dispatcher-184444208469.asia-east1.run.app",
-    },
   },
 });
 
-const CHALLENGE_KEYS = ["video", "dino", "ticket"];
+const CHALLENGE_KEYS = ["ticket", "video", "dino"];
 
 /**
  * Strictly validates that a URL uses https:// or http://localhost (or 127.0.0.1).
@@ -89,9 +89,9 @@ export async function loadRuntimeConfig() {
   } catch {
     return {
       challenges: {
+        ticket: { url: FALLBACK_CONFIG.challenges.ticket.url },
         video: { url: FALLBACK_CONFIG.challenges.video.url },
         dino: { url: FALLBACK_CONFIG.challenges.dino.url },
-        ticket: { url: FALLBACK_CONFIG.challenges.ticket.url },
       },
     };
   }

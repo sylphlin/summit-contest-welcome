@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Google Cloud AI 实战挑战赛",
-    "description": "选择一项 Google Cloud AI 实战挑战，即刻开启生成式 AI、智能体决策与智能调度现场体验。"
+    "description": "选择一项 Google Cloud AI 实战挑战，即刻开启智能调度、AI 短片创作与智能体棋盘竞技现场体验。"
   },
   "header": {
     "brand": "Google Cloud AI 实战挑战赛",
@@ -11,7 +11,7 @@
   "hero": {
     "eyebrow": "INTERACTIVE AI ARENA",
     "title": "选择你的 AI 实战挑战",
-    "subtitle": "三项高能互动赛题任选其一，体验视频生成创作、AI 智能体棋盘对抗与智能工单实时调度。"
+    "subtitle": "三项高能互动赛题任选其一，体验智能工单实时调度、AI 短片创意生成与小恐龙棋盘策略竞技。"
   },
   "actions": {
     "startChallenge": "开始挑战",
@@ -27,10 +27,22 @@
     "dialogAria": "正在启动挑战赛场"
   },
   "challenges": {
-    "video": {
+    "ticket": {
       "index": "01",
+      "tag": "智能调度 · 算法调优",
+      "title": "精准派单：AI 智能调度赛",
+      "description": "驾驭 Gemini 核心派单引擎，精准识破伪装误标工单，将四类高并发请求动态路由至六位专席以赢得高分。",
+      "pills": ["20 分钟", "实时路由", "误标拦截"],
+      "canvas": {
+        "caption": "Gemini 调度核心预览",
+        "hubLabel": "CORE",
+        "reclassifyLabel": "纠偏重路由"
+      }
+    },
+    "video": {
+      "index": "02",
       "tag": "视频生成 · 创意导演",
-      "title": "倒数视频创作挑战",
+      "title": "灵感成片：AI 短片创作赛",
       "description": "化身 AI 创意导演，构思并生成 4→0 光影倒数短片，接受多维度 AI 评委打分并冲击 UR 稀有评级。",
       "pills": ["20 分钟", "单人创作", "六维 AI 评审"],
       "canvas": {
@@ -40,27 +52,15 @@
       }
     },
     "dino": {
-      "index": "02",
-      "tag": "智能体策略 · 棋盘对战",
-      "title": "AI 恐龙棋盘大战",
+      "index": "03",
+      "tag": "智能体策略 · 棋盘竞技",
+      "title": "小恐龙夺宝：AI 棋盘竞技",
       "description": "编写或调优你的 AI 策略脚本，指挥金色恐龙在棋盘迷宫中智斗四阶对手，抢占金币、宝石与空投陨石。",
       "pills": ["20 分钟", "策略对抗", "实时回放"],
       "canvas": {
         "caption": "棋盘实时战况预览",
         "meteorLabel": "空投 +15",
         "scoreLabel": "得分"
-      }
-    },
-    "ticket": {
-      "index": "03",
-      "tag": "智能调度 · 算法调优",
-      "title": "智能工单派发挑战",
-      "description": "驾驭 Gemini 核心派单引擎，精准识破伪装误标工单，将四类高并发请求动态路由至六位专席以赢得高分。",
-      "pills": ["20 分钟", "实时路由", "误标拦截"],
-      "canvas": {
-        "caption": "Gemini 调度核心预览",
-        "hubLabel": "CORE",
-        "reclassifyLabel": "纠偏重路由"
       }
     }
   },

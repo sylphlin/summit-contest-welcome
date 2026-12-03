@@ -69,7 +69,7 @@ function drawFourPointStar(ctx, cx, cy, outerR, innerR) {
 }
 
 /* ============================================================================
-   1. Card 1 (Left): Countdown Video Challenge Canvas
+   Card 2 (Middle): Spark to Screen: AI Short Film Challenge Canvas
    - Dark obsidian cinema stage
    - Glowing light-trail morphing 4 -> 3 -> 2 -> 1 -> 0 countdown frames
    - Animated 6-axis hexagon radar chart
@@ -523,7 +523,7 @@ function createVideoRenderer() {
 }
 
 /* ============================================================================
-   2. Card 2 (Middle): AI Dino Grid Arena Canvas
+   Card 3 (Right): Dino Treasure Hunt: AI Grid Arena Canvas
    - Dark carbon mini grid with stone walls
    - Radiant Gold Player Dino & 4-tier colored NPCs (white/green/blue/red boss)
    - Coins (+1), gems (+5), glowing +15 meteor drop & floating score pops
@@ -1037,7 +1037,7 @@ function createDinoRenderer() {
 }
 
 /* ============================================================================
-   3. Card 3 (Right): Smart Ticket Dispatcher Canvas
+   Card 1 (Left): Precision Dispatch: AI Smart Routing Canvas
    - 4 colored ticket queues (VIP magenta, TECH cyan, BILL amber, GEN slate)
    - Center Gemini Dispatcher Core Hub flashing & morphing beam color on
      misclassified tickets

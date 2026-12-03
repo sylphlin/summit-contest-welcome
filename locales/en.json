@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Google Cloud AI Builder Challenge",
-    "description": "Choose one of three hands-on Google Cloud AI booth challenges: generative video directing, AI dino grid strategy, or smart ticket dispatching."
+    "description": "Choose one of three hands-on Google Cloud AI booth challenges: smart ticket routing, AI short film creation, or AI dino grid arena."
   },
   "header": {
     "brand": "Google Cloud AI Builder Challenge",
@@ -11,7 +11,7 @@
   "hero": {
     "eyebrow": "INTERACTIVE AI ARENA",
     "title": "Choose Your AI Builder Challenge",
-    "subtitle": "Pick any of three live hands-on challenges — direct a generative countdown film, outsmart rivals in a grid arena, or tune a real-time ticket router."
+    "subtitle": "Pick any of three live hands-on challenges — tune a real-time ticket router, direct an AI short film, or outsmart rivals in a grid arena."
   },
   "actions": {
     "startChallenge": "Start Challenge",
@@ -27,10 +27,22 @@
     "dialogAria": "Launching challenge arena"
   },
   "challenges": {
-    "video": {
+    "ticket": {
       "index": "01",
+      "tag": "Smart Routing · Dispatch",
+      "title": "Precision Dispatch: AI Smart Routing",
+      "description": "Harness the Gemini Dispatcher Core to catch misclassified tickets mid-flight and route four live queues across six specialist workers for top score.",
+      "pills": ["20 mins", "Live Routing", "Mislabel Catch"],
+      "canvas": {
+        "caption": "Gemini Core Router Preview",
+        "hubLabel": "CORE",
+        "reclassifyLabel": "RECLASSIFIED"
+      }
+    },
+    "video": {
+      "index": "02",
       "tag": "Generative Video · Directing",
-      "title": "Countdown Video Challenge",
+      "title": "Spark to Screen: AI Short Film Challenge",
       "description": "Direct a cinematic 4→0 countdown short with generative AI, earn a 6-axis AI director critique, and aim for a coveted UR rarity crest.",
       "pills": ["20 mins", "Solo Creation", "6-Axis AI Judge"],
       "canvas": {
@@ -40,27 +52,15 @@
       }
     },
     "dino": {
-      "index": "02",
+      "index": "03",
       "tag": "Agent Strategy · Grid Arena",
-      "title": "AI Dino Grid Arena",
+      "title": "Dino Treasure Hunt: AI Grid Arena",
       "description": "Command your Radiant Gold Dino against four tiers of AI rivals — outmaneuver walls to claim coins, gems, and high-value +15 meteor drops.",
       "pills": ["20 mins", "Strategy Arena", "Live Replay"],
       "canvas": {
         "caption": "Live Grid Arena Preview",
         "meteorLabel": "METEOR +15",
         "scoreLabel": "PTS"
-      }
-    },
-    "ticket": {
-      "index": "03",
-      "tag": "Smart Routing · Dispatch",
-      "title": "Smart Ticket Dispatcher",
-      "description": "Harness the Gemini Dispatcher Core to catch misclassified tickets mid-flight and route four live queues across six specialist workers for top score.",
-      "pills": ["20 mins", "Live Routing", "Mislabel Catch"],
-      "canvas": {
-        "caption": "Gemini Core Router Preview",
-        "hubLabel": "CORE",
-        "reclassifyLabel": "RECLASSIFIED"
       }
     }
   },

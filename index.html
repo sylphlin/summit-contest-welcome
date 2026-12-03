@@ -6,7 +6,7 @@
     <title>Google Cloud AI Builder Challenge</title>
     <meta
       name="description"
-      content="Choose one of three hands-on Google Cloud AI booth challenges: generative video directing, AI dino grid strategy, or smart ticket dispatching."
+      content="Choose one of three hands-on Google Cloud AI booth challenges: smart ticket routing, AI short film creation, or AI dino grid arena."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -79,9 +79,8 @@
           Choose Your AI Builder Challenge
         </h1>
         <p class="hero-subtitle" data-i18n="hero.subtitle">
-          Pick any of three live hands-on challenges — direct a generative
-          countdown film, outsmart rivals in a grid arena, or tune a real-time
-          ticket router.
+          Pick any of three live hands-on challenges — tune a real-time ticket
+          router, direct an AI short film, or outsmart rivals in a grid arena.
         </p>
       </section>
 
@@ -89,7 +88,78 @@
         class="cards-grid"
         aria-label="Available AI Challenges"
       >
-        <!-- Card 1 (Left): Countdown Video Challenge -->
+        <!-- Card 1 (Left): Precision Dispatch: AI Smart Routing -->
+        <article
+          class="challenge-card challenge-card--ticket"
+          id="card-ticket"
+          data-challenge="ticket"
+        >
+          <div class="card-viewport card-viewport--ticket">
+            <canvas
+              id="canvas-ticket"
+              class="preview-canvas"
+              role="img"
+              aria-label="Gemini Core Router Preview"
+              data-i18n-aria="challenges.ticket.canvas.caption"
+            ></canvas>
+          </div>
+
+          <div class="card-body">
+            <div class="card-meta">
+              <span
+                class="card-index tabular-nums"
+                data-i18n="challenges.ticket.index"
+                >01</span
+              >
+              <span class="card-accent-dot" aria-hidden="true"></span>
+              <span class="card-tag" data-i18n="challenges.ticket.tag"
+                >Smart Routing · Dispatch</span
+              >
+            </div>
+
+            <h2 class="card-title" data-i18n="challenges.ticket.title">
+              Precision Dispatch: AI Smart Routing
+            </h2>
+
+            <p class="card-desc" data-i18n="challenges.ticket.description">
+              Harness the Gemini Dispatcher Core to catch misclassified tickets
+              mid-flight and route four live queues across six specialist
+              workers for top score.
+            </p>
+
+            <ul class="card-pills" id="pills-ticket"></ul>
+
+            <div class="card-footer">
+              <a
+                id="cta-ticket"
+                class="card-cta"
+                href="#"
+                rel="noopener"
+              >
+                <span class="card-cta-label" data-i18n="actions.startChallenge"
+                  >Start Challenge</span
+                >
+                <svg
+                  class="card-cta-arrow"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 (Middle): Spark to Screen: AI Short Film Challenge -->
         <article
           class="challenge-card challenge-card--video"
           id="card-video"
@@ -110,7 +180,7 @@
               <span
                 class="card-index tabular-nums"
                 data-i18n="challenges.video.index"
-                >01</span
+                >02</span
               >
               <span class="card-accent-dot" aria-hidden="true"></span>
               <span class="card-tag" data-i18n="challenges.video.tag"
@@ -119,7 +189,7 @@
             </div>
 
             <h2 class="card-title" data-i18n="challenges.video.title">
-              Countdown Video Challenge
+              Spark to Screen: AI Short Film Challenge
             </h2>
 
             <p class="card-desc" data-i18n="challenges.video.description">
@@ -159,7 +229,7 @@
           </div>
         </article>
 
-        <!-- Card 2 (Middle): AI Dino Grid Arena -->
+        <!-- Card 3 (Right): Dino Treasure Hunt: AI Grid Arena -->
         <article
           class="challenge-card challenge-card--dino"
           id="card-dino"
@@ -180,7 +250,7 @@
               <span
                 class="card-index tabular-nums"
                 data-i18n="challenges.dino.index"
-                >02</span
+                >03</span
               >
               <span class="card-accent-dot" aria-hidden="true"></span>
               <span class="card-tag" data-i18n="challenges.dino.tag"
@@ -189,7 +259,7 @@
             </div>
 
             <h2 class="card-title" data-i18n="challenges.dino.title">
-              AI Dino Grid Arena
+              Dino Treasure Hunt: AI Grid Arena
             </h2>
 
             <p class="card-desc" data-i18n="challenges.dino.description">
@@ -203,77 +273,6 @@
             <div class="card-footer">
               <a
                 id="cta-dino"
-                class="card-cta"
-                href="#"
-                rel="noopener"
-              >
-                <span class="card-cta-label" data-i18n="actions.startChallenge"
-                  >Start Challenge</span
-                >
-                <svg
-                  class="card-cta-arrow"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m13 6 6 6-6 6" />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 3 (Right): Smart Ticket Dispatcher -->
-        <article
-          class="challenge-card challenge-card--ticket"
-          id="card-ticket"
-          data-challenge="ticket"
-        >
-          <div class="card-viewport card-viewport--ticket">
-            <canvas
-              id="canvas-ticket"
-              class="preview-canvas"
-              role="img"
-              aria-label="Gemini Core Router Preview"
-              data-i18n-aria="challenges.ticket.canvas.caption"
-            ></canvas>
-          </div>
-
-          <div class="card-body">
-            <div class="card-meta">
-              <span
-                class="card-index tabular-nums"
-                data-i18n="challenges.ticket.index"
-                >03</span
-              >
-              <span class="card-accent-dot" aria-hidden="true"></span>
-              <span class="card-tag" data-i18n="challenges.ticket.tag"
-                >Smart Routing · Dispatch</span
-              >
-            </div>
-
-            <h2 class="card-title" data-i18n="challenges.ticket.title">
-              Smart Ticket Dispatcher
-            </h2>
-
-            <p class="card-desc" data-i18n="challenges.ticket.description">
-              Harness the Gemini Dispatcher Core to catch misclassified tickets
-              mid-flight and route four live queues across six specialist
-              workers for top score.
-            </p>
-
-            <ul class="card-pills" id="pills-ticket"></ul>
-
-            <div class="card-footer">
-              <a
-                id="cta-ticket"
                 class="card-cta"
                 href="#"
                 rel="noopener"

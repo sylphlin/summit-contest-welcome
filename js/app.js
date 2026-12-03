@@ -9,7 +9,7 @@ import { buildChallengeHref, loadRuntimeConfig } from "./config.js";
 import { I18nManager } from "./i18n.js";
 import { CanvasStageManager } from "./canvases.js";
 
-const CHALLENGE_ORDER = ["video", "dino", "ticket"];
+const CHALLENGE_ORDER = ["ticket", "video", "dino"];
 const COLD_START_HINT_DELAY_MS = 1500;
 const NAVIGATE_PAINT_DELAY_MS = 60;
 
@@ -75,9 +75,9 @@ function updateChallengeLinks(config, i18n, activeLaunchKey) {
 
 function updateCanvasLabels(canvasManager, i18n) {
   canvasManager.setLabels({
+    ticket: i18n.getRaw("challenges.ticket.canvas") || {},
     video: i18n.getRaw("challenges.video.canvas") || {},
     dino: i18n.getRaw("challenges.dino.canvas") || {},
-    ticket: i18n.getRaw("challenges.ticket.canvas") || {},
   });
 }
 
