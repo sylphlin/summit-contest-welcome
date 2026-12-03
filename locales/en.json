@@ -15,8 +15,16 @@
   },
   "actions": {
     "startChallenge": "Start Challenge",
+    "launchingShort": "Launching…",
     "urlUnavailable": "Unavailable",
     "enterCardAria": "Launch challenge: "
+  },
+  "launch": {
+    "launching": "Launching {title}…",
+    "hintDefault": "Connecting to the cloud arena, please wait…",
+    "hintColdStart": "Waking up the cloud service — first start may take a few seconds…",
+    "cancel": "Cancel",
+    "dialogAria": "Launching challenge arena"
   },
   "challenges": {
     "video": {

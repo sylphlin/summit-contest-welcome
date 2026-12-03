@@ -15,8 +15,16 @@
   },
   "actions": {
     "startChallenge": "开始挑战",
+    "launchingShort": "正在进入…",
     "urlUnavailable": "暂未开放",
     "enterCardAria": "进入挑战："
+  },
+  "launch": {
+    "launching": "正在进入「{title}」…",
+    "hintDefault": "正在连接云端赛场，请稍候…",
+    "hintColdStart": "云端服务正在唤醒，首次启动可能需要数秒，请勿关闭页面…",
+    "cancel": "取消返回",
+    "dialogAria": "正在启动挑战赛场"
   },
   "challenges": {
     "video": {

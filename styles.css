@@ -473,6 +473,237 @@ select {
   cursor: not-allowed;
 }
 
+.card-cta--launching {
+  background-color: var(--accent-ink-hover);
+  pointer-events: none;
+  cursor: progress;
+}
+
+.cards-grid--launching .challenge-card:not(.challenge-card--launching) {
+  opacity: 0.52;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Frosted Launch Overlay (Cloud Run Cold-Start Feedback)
+   ========================================================================== */
+
+.launch-overlay {
+  --launch-accent: var(--accent-ink);
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(245, 246, 248, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: launchFadeIn 180ms var(--ease-out);
+}
+
+.launch-overlay[hidden] {
+  display: none;
+}
+
+.launch-overlay[data-challenge="video"] {
+  --launch-accent: var(--accent-video);
+}
+
+.launch-overlay[data-challenge="dino"] {
+  --launch-accent: var(--accent-dino);
+}
+
+.launch-overlay[data-challenge="ticket"] {
+  --launch-accent: var(--accent-ticket);
+}
+
+.launch-dialog {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  padding: 32px 28px 26px;
+  box-shadow: 0 8px 24px rgba(17, 22, 29, 0.08),
+    0 24px 56px rgba(17, 22, 29, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: launchDialogPop 220ms var(--ease-out);
+}
+
+.launch-spinner-wrap {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.launch-spinner-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--bg-subtle);
+}
+
+.launch-spinner-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: var(--launch-accent);
+  border-right-color: var(--launch-accent);
+  animation: launchSpin 0.9s linear infinite;
+}
+
+.launch-spinner-core {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background-color: #11161d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(17, 22, 29, 0.16);
+  animation: launchPulse 1.8s ease-in-out infinite;
+}
+
+.launch-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  margin-bottom: 12px;
+}
+
+.launch-accent-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--launch-accent);
+}
+
+.launch-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.launch-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.launch-hint {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  min-height: 2.7em;
+  margin-bottom: 18px;
+}
+
+.launch-progress {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.launch-progress-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 38%;
+  border-radius: 999px;
+  background-color: var(--launch-accent);
+  animation: launchIndeterminate 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.launch-cancel-btn {
+  appearance: none;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-page-top);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.launch-cancel-btn:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.launch-cancel-btn:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+@keyframes launchFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes launchDialogPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes launchSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes launchPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes launchIndeterminate {
+  0% {
+    left: -40%;
+  }
+  100% {
+    left: 105%;
+  }
+}
+
 /* ==========================================================================
    Footer
    ========================================================================== */
@@ -546,7 +777,8 @@ select {
   .challenge-card,
   .card-cta,
   .card-cta-arrow,
-  .lang-pill-btn {
+  .lang-pill-btn,
+  .launch-cancel-btn {
     transition: none;
   }
 
@@ -557,5 +789,22 @@ select {
 
   .challenge-card:hover .card-cta-arrow {
     transform: none;
+  }
+
+  .launch-overlay,
+  .launch-dialog,
+  .launch-spinner-core {
+    animation: none;
+  }
+
+  .launch-spinner-ring {
+    animation-duration: 2.2s;
+  }
+
+  .launch-progress-bar {
+    animation: none;
+    left: 0;
+    width: 100%;
+    opacity: 0.45;
   }
 }
