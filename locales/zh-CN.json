@@ -59,7 +59,6 @@
       "pills": ["20 分钟", "策略对抗", "实时回放"],
       "canvas": {
         "caption": "棋盘实时战况预览",
-        "meteorLabel": "空投 +15",
         "scoreLabel": "得分"
       }
     }

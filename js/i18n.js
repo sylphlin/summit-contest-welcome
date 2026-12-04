@@ -10,13 +10,12 @@
  */
 
 const FALLBACK_MANIFEST = {
-  defaultLocale: "en",
   fallbackLocale: "en",
   locales: [
     {
       code: "zh-CN",
-      label: "ZH",
-      nativeName: "zh-CN",
+      label: "简中",
+      nativeName: "简体中文",
       matchPrefixes: ["zh"],
       file: "locales/zh-CN.json",
     },

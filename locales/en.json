@@ -59,7 +59,6 @@
       "pills": ["20 mins", "Strategy Arena", "Live Replay"],
       "canvas": {
         "caption": "Live Grid Arena Preview",
-        "meteorLabel": "METEOR +15",
         "scoreLabel": "PTS"
       }
     }

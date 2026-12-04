@@ -229,7 +229,6 @@ function createLaunchController(getConfig, i18n) {
 
   return {
     start,
-    reset,
     getActiveKey: () => activeKey,
   };
 }

@@ -8,31 +8,30 @@
       name="description"
       content="小恐龙夺宝：AI 棋盘竞技官方赛事规则手册：21×21 对称赛场、480 分资源池、同格低分逆袭机制、8 只官方 AI 强度阶梯与 Python Decision API 接口规格。"
     />
-    <title>赛事规则手册 · 小恐龙夺宝：AI 棋盘竞技</title>
+    <title>赛事规则手册 · 03 小恐龙夺宝：AI 棋盘竞技</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg-page: #f4f5f7;
+        --bg-page: #f5f6f8;
+        --bg-page-top: #fafbfc;
         --bg-surface: #ffffff;
-        --bg-subtle: #ebedf2;
+        --bg-subtle: #eceff4;
         --bg-ink: #0f131a;
         --border-hairline: #dce1e9;
-        --border-strong: #c2cad6;
         --text-primary: #11161d;
         --text-secondary: #434d5e;
-        --text-muted: #5a667a;
+        --text-muted: #5d687b;
         --accent-gold: #b47b00;
         --accent-gold-fill: #f5b700;
-        --accent-gold-tint: #fef8e6;
-        --accent-emerald: #047857;
+        --accent-gold-tint: rgba(180, 123, 0, 0.08);
         --accent-blue: #1d4ed8;
         --accent-red: #be123c;
-        --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
         --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         --text-heading: 1.125rem;
         --text-body: 0.9375rem;
@@ -53,6 +52,7 @@
       body {
         margin: 0;
         color: var(--text-primary);
+        background: linear-gradient(180deg, var(--bg-page-top) 0%, var(--bg-page) 38%);
         background-color: var(--bg-page);
         font-family: var(--font-sans);
         font-size: var(--text-body);
@@ -90,28 +90,51 @@
       .doc-header {
         position: sticky;
         top: 0;
-        z-index: 20;
-        background-color: rgba(244, 245, 247, 0.94);
-        backdrop-filter: blur(8px);
+        z-index: 30;
+        background-color: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border-hairline);
       }
 
       .doc-header-inner {
-        max-width: 1000px;
+        max-width: 1040px;
         margin: 0 auto;
         padding: 12px 24px;
+        min-height: 60px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
       }
 
-      .doc-brand {
-        font-size: 1rem;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        color: var(--text-primary);
+      .doc-brand-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
         text-decoration: none;
+        color: var(--text-primary);
+      }
+
+      .doc-brand-mark {
+        flex-shrink: 0;
+        border-radius: 7px;
+      }
+
+      .doc-brand-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--accent-gold);
+        flex-shrink: 0;
+      }
+
+      .doc-brand {
+        font-size: 0.9375rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
         white-space: nowrap;
       }
 
@@ -125,7 +148,7 @@
       .doc-nav {
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: 18px;
         overflow-x: auto;
         scrollbar-width: none;
       }
@@ -144,13 +167,13 @@
       }
 
       .doc-nav a:hover {
-        color: var(--text-primary);
+        color: var(--accent-gold);
       }
 
       .lang-switcher {
         display: inline-flex;
         align-items: center;
-        background-color: #eceff4;
+        background-color: var(--bg-subtle);
         border: 1px solid var(--border-hairline);
         border-radius: 999px;
         padding: 3px;
@@ -161,11 +184,11 @@
       .lang-btn {
         border: none;
         background: transparent;
-        color: var(--text-secondary);
+        color: var(--text-muted);
         font-family: var(--font-sans);
-        font-size: 0.75rem;
-        font-weight: 700;
-        padding: 4px 10px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 4px 11px;
         border-radius: 999px;
         cursor: pointer;
         white-space: nowrap;
@@ -183,7 +206,7 @@
 
       /* Main sheet */
       .doc-main {
-        max-width: 1000px;
+        max-width: 1040px;
         margin: 0 auto;
         padding: 40px 24px 72px;
       }
@@ -636,7 +659,39 @@
   <body>
     <header class="doc-header">
       <div class="doc-header-inner">
-        <a class="doc-brand" href="#top" data-i18n="brand">03 小恐龙夺宝：AI 棋盘竞技</a>
+        <a class="doc-brand-group" href="#top">
+          <svg
+            class="doc-brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 64 64"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="64" height="64" rx="16" fill="#11161d" />
+            <path
+              d="M32 12C33.4 23.2 40.8 30.6 52 32C40.8 33.4 33.4 40.8 32 52C30.6 40.8 23.2 33.4 12 32C23.2 30.6 30.6 23.2 32 12Z"
+              fill="url(#rules-dino-spark)"
+            />
+            <defs>
+              <linearGradient
+                id="rules-dino-spark"
+                x1="12"
+                y1="12"
+                x2="52"
+                y2="52"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stop-color="#4285F4" />
+                <stop offset="45%" stop-color="#34A853" />
+                <stop offset="75%" stop-color="#FBBC05" />
+                <stop offset="100%" stop-color="#EA4335" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="doc-brand-dot" aria-hidden="true"></span>
+          <span class="doc-brand" data-i18n="brand">03 小恐龙夺宝：AI 棋盘竞技</span>
+        </a>
         <div class="doc-header-right">
           <nav class="doc-nav" data-i18n-aria="navAria" aria-label="规则目录导航">
             <a href="#arena" data-i18n="navArena">赛场格局</a>
@@ -980,7 +1035,7 @@
         var PACKS = {
           "zh-CN": {
             htmlLang: "zh-CN",
-            title: "赛事规则手册 · 小恐龙夺宝：AI 棋盘竞技",
+            title: "赛事规则手册 · 03 小恐龙夺宝：AI 棋盘竞技",
             metaDesc: "小恐龙夺宝：AI 棋盘竞技官方赛事规则手册：21×21 对称赛场、480 分资源池、同格低分逆袭机制、8 只官方 AI 强度阶梯与 Python Decision API 接口规格。",
             brand: "03 小恐龙夺宝：AI 棋盘竞技",
             navAria: "规则目录导航",
@@ -1146,7 +1201,7 @@
           },
           "en": {
             htmlLang: "en",
-            title: "Rules Manual · Dino Treasure Hunt: AI Grid Arena",
+            title: "Rules Manual · 03 Dino Treasure Hunt: AI Grid Arena",
             metaDesc: "Official rules manual for Dino Treasure Hunt: AI Grid Arena — 21×21 symmetric arena, fixed 480-point pool, low-score tiebreaker, 8 tiered AI opponents, and Python Decision API specification.",
             brand: "03 Dino Treasure Hunt: AI Grid Arena",
             navAria: "Rules table of contents",

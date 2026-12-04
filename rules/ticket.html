@@ -8,30 +8,31 @@
       name="description"
       content="精准派单：AI 智能调度赛官方赛事规则手册：用纯自然语言 SOP 指挥 Gemini 完成 5 天客服智能派工，含 6 名客服团队画像、工单难点、计分规则与独立盲测题库说明。"
     />
-    <title>赛事规则手册 · 精准派单：AI 智能调度赛</title>
+    <title>赛事规则手册 · 01 精准派单：AI 智能调度赛</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg-page: #f4f5f7;
+        --bg-page: #f5f6f8;
+        --bg-page-top: #fafbfc;
         --bg-surface: #ffffff;
-        --bg-subtle: #ebedf2;
+        --bg-subtle: #eceff4;
         --bg-ink: #090d14;
         --border-hairline: #dce1e9;
-        --border-strong: #c2cad6;
+        --border-strong: #c4ccd8;
         --text-primary: #11161d;
         --text-secondary: #434d5e;
-        --text-muted: #5a667a;
+        --text-muted: #5d687b;
         --accent-primary: #0284c7;
         --accent-tint: #e0f2fe;
         --accent-emerald: #047857;
         --accent-amber: #b45309;
         --accent-danger: #be123c;
-        --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
         --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       }
 
@@ -49,6 +50,7 @@
       body {
         margin: 0;
         color: var(--text-primary);
+        background: linear-gradient(180deg, var(--bg-page-top) 0%, var(--bg-page) 38%);
         background-color: var(--bg-page);
         font-family: var(--font-sans);
         font-size: 0.9375rem;
@@ -79,49 +81,60 @@
         position: sticky;
         top: 0;
         z-index: 20;
-        background-color: rgba(244, 245, 247, 0.94);
-        backdrop-filter: blur(8px);
+        background-color: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border-hairline);
       }
 
       .doc-header-inner {
-        max-width: 980px;
+        max-width: 1040px;
         margin: 0 auto;
-        padding: 12px 20px;
+        padding: 12px 24px;
+        min-height: 60px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 16px;
         flex-wrap: wrap;
       }
 
       .doc-brand {
         display: flex;
         align-items: center;
-        gap: 8px;
-        font-weight: 800;
-        font-size: 1rem;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 0.9375rem;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
+        text-decoration: none;
+      }
+
+      .doc-brand-mark {
+        flex-shrink: 0;
+        border-radius: 7px;
       }
 
       .brand-dot {
-        width: 10px;
-        height: 10px;
+        width: 8px;
+        height: 8px;
         border-radius: 50%;
         background-color: var(--accent-primary);
+        flex-shrink: 0;
       }
 
       .doc-header-right {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 16px;
         flex-wrap: wrap;
       }
 
       .doc-nav {
         display: flex;
-        gap: 14px;
+        gap: 16px;
         flex-wrap: wrap;
-        font-size: 0.82rem;
+        font-size: 0.8125rem;
         font-weight: 600;
       }
 
@@ -140,17 +153,18 @@
         padding: 3px;
         border-radius: 999px;
         border: 1px solid var(--border-hairline);
-        background-color: #eceff4;
+        background-color: var(--bg-subtle);
         gap: 2px;
+        flex-shrink: 0;
       }
 
       .lang-btn {
         border: none;
         background: transparent;
-        color: var(--text-secondary);
+        color: var(--text-muted);
         font-family: var(--font-sans);
         font-size: 0.78rem;
-        font-weight: 700;
+        font-weight: 600;
         padding: 4px 11px;
         border-radius: 999px;
         cursor: pointer;
@@ -160,13 +174,14 @@
       .lang-btn.is-active {
         background-color: var(--bg-surface);
         color: var(--text-primary);
+        font-weight: 700;
         box-shadow: 0 1px 2px rgba(17, 22, 29, 0.1);
       }
 
       .doc-main {
-        max-width: 980px;
+        max-width: 1040px;
         margin: 0 auto;
-        padding: 28px 20px 64px;
+        padding: 28px 24px 64px;
         display: flex;
         flex-direction: column;
         gap: 24px;
@@ -375,12 +390,41 @@
     </style>
   </head>
   <body>
-    <header class="doc-header">
+    <header class="doc-header" id="top">
       <div class="doc-header-inner">
-        <div class="doc-brand">
-          <span class="brand-dot"></span>
+        <a href="#top" class="doc-brand">
+          <svg
+            class="doc-brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 64 64"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="64" height="64" rx="16" fill="#11161d" />
+            <path
+              d="M32 12C33.4 23.2 40.8 30.6 52 32C40.8 33.4 33.4 40.8 32 52C30.6 40.8 23.2 33.4 12 32C23.2 30.6 30.6 23.2 32 12Z"
+              fill="url(#rules-brand-spark)"
+            />
+            <defs>
+              <linearGradient
+                id="rules-brand-spark"
+                x1="12"
+                y1="12"
+                x2="52"
+                y2="52"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stop-color="#4285F4" />
+                <stop offset="45%" stop-color="#34A853" />
+                <stop offset="75%" stop-color="#FBBC05" />
+                <stop offset="100%" stop-color="#EA4335" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="brand-dot" aria-hidden="true"></span>
           <span data-i18n="headerBrand">01 精准派单：AI 智能调度赛 · 赛事规则手册</span>
-        </div>
+        </a>
         <div class="doc-header-right">
           <nav class="doc-nav" data-i18n-aria="navAria" aria-label="规则目录">
             <a href="#flow" data-i18n="navFlow">赛制流程</a>
@@ -401,7 +445,7 @@
     <main class="doc-main">
       <section class="hero-card">
         <div class="eyebrow" data-i18n="heroEyebrow">挑战 01 · 限时 20 分钟 · 零代码自然语言派工</div>
-        <h1 class="hero-title" data-i18n="heroTitle">精准派单：AI 智能调度赛 · 赛事规则手册</h1>
+        <h1 class="hero-title" data-i18n="heroTitle">01 精准派单：AI 智能调度赛 · 赛事规则手册</h1>
         <p class="hero-sub">
           <span data-i18n="heroSubPre">本挑战无需编写代码。你将用纯自然语言写下派工 SOP，交由 </span>
           <strong>Gemini</strong>
@@ -781,8 +825,8 @@
         var STORAGE_KEY = "summit_lang";
         var MESSAGES = {
           "zh-CN": {
-            pageTitle: "赛事规则手册 · 精准派单：AI 智能调度赛",
-            metaDesc: "精准派单：AI 智能调度赛官方赛事规则手册：用纯自然语言 SOP 指挥 Gemini 完成 5 天客服智能派工，含 6 名客服团队画像、工单难点、计分规则与独立盲测题库说明。",
+            pageTitle: "赛事规则手册 · 01 精准派单：AI 智能调度赛",
+            metaDesc: "01 精准派单：AI 智能调度赛官方赛事规则手册：用纯自然语言 SOP 指挥 Gemini 完成 5 天客服智能派工，含 6 名客服团队画像、工单难点、计分规则与独立盲测题库说明。",
             headerBrand: "01 精准派单：AI 智能调度赛 · 赛事规则手册",
             navAria: "规则目录",
             langSwitchAria: "切换语言",
@@ -793,7 +837,7 @@
             navIntel: "5 天工况",
             navKeywords: "提交限制",
             heroEyebrow: "挑战 01 · 限时 20 分钟 · 零代码自然语言派工",
-            heroTitle: "精准派单：AI 智能调度赛 · 赛事规则手册",
+            heroTitle: "01 精准派单：AI 智能调度赛 · 赛事规则手册",
             heroSubPre: "本挑战无需编写代码。你将用纯自然语言写下派工 SOP，交由 ",
             heroSubPost: " 逐日阅读工单内容并分配给 6 名客服，在连续 5 天完整工作周（约 200 张工单）的调度模拟中争夺最高累计总分。",
             kpi1Label: "规则格式限制",
@@ -966,8 +1010,8 @@
             footer: "01 精准派单：AI 智能调度赛 · Google Cloud AI 实战挑战赛官方规则手册"
           },
           "en": {
-            pageTitle: "Rules Manual · Precision Dispatch: AI Smart Routing",
-            metaDesc: "Official rules manual for Precision Dispatch: AI Smart Routing — write a plain natural-language SOP to guide Gemini across a 5-day support dispatch simulation.",
+            pageTitle: "Rules Manual · 01 Precision Dispatch: AI Smart Routing",
+            metaDesc: "Official rules manual for 01 Precision Dispatch: AI Smart Routing — write a plain natural-language SOP to guide Gemini across a 5-day support dispatch simulation.",
             headerBrand: "01 Precision Dispatch: AI Smart Routing · Rules Manual",
             navAria: "Rules navigation",
             langSwitchAria: "Switch language",
@@ -978,7 +1022,7 @@
             navIntel: "5-Day Scenarios",
             navKeywords: "Limits",
             heroEyebrow: "CHALLENGE 01 · 20-Min Timed Challenge · Zero-Code Dispatch",
-            heroTitle: "Precision Dispatch: AI Smart Routing · Rules Manual",
+            heroTitle: "01 Precision Dispatch: AI Smart Routing · Rules Manual",
             heroSubPre: "No coding required. Write a plain natural-language Dispatch SOP for ",
             heroSubPost: " to read support tickets day by day and assign them across 6 agents over a 5-day workweek (~200 tickets) to maximize your cumulative total score.",
             kpi1Label: "SOP Format Limit",

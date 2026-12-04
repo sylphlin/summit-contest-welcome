@@ -37,6 +37,8 @@ gcloud storage cp \
   "gs://${BUCKET}/locales/"
 
 # Upload static styles, icon, and JS modules
+# Note: Standalone rules manuals (rules/*.html) are published via GitHub Pages
+# (.github/workflows/pages.yml) for event QR codes, while GCS hosts the main Welcome Page.
 gcloud storage cp \
   --project="${PROJECT_ID}" \
   --cache-control="public, max-age=300" \

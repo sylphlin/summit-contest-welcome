@@ -581,7 +581,6 @@ function createDinoRenderer() {
   // 4-tier NPC rivals (white, green, blue, red boss)
   const NPCS = [
     {
-      tier: "white",
       color: "#f1f5f9",
       speed: 1.55,
       offset: 0.2,
@@ -601,7 +600,6 @@ function createDinoRenderer() {
       ],
     },
     {
-      tier: "green",
       color: "#22c55e",
       speed: 1.85,
       offset: 2.1,
@@ -617,7 +615,6 @@ function createDinoRenderer() {
       ],
     },
     {
-      tier: "blue",
       color: "#3b82f6",
       speed: 2.05,
       offset: 4.5,
@@ -640,7 +637,6 @@ function createDinoRenderer() {
       ],
     },
     {
-      tier: "boss",
       color: "#ef4444",
       speed: 2.25,
       offset: 1.3,
@@ -1046,10 +1042,10 @@ function createDinoRenderer() {
 
 function createTicketRenderer() {
   const QUEUES = [
-    { id: "VIP", color: "#ec4899", workers: [0, 1] },
-    { id: "TECH", color: "#22d3ee", workers: [1, 2, 3] },
-    { id: "BILL", color: "#f59e0b", workers: [3, 4] },
-    { id: "GEN", color: "#94a3b8", workers: [4, 5] },
+    { id: "VIP", color: "#ec4899" },
+    { id: "TECH", color: "#22d3ee" },
+    { id: "BILL", color: "#f59e0b" },
+    { id: "GEN", color: "#94a3b8" },
   ];
 
   const WORKER_COLORS = [
