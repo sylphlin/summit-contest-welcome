@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -31,7 +31,7 @@
         --accent-gold-tint: rgba(180, 123, 0, 0.08);
         --accent-blue: #1d4ed8;
         --accent-red: #be123c;
-        --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+        --font-sans: "Google Sans Flex", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
         --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         --text-heading: 1.125rem;
         --text-body: 0.9375rem;
@@ -55,6 +55,7 @@
         background: linear-gradient(180deg, var(--bg-page-top) 0%, var(--bg-page) 38%);
         background-color: var(--bg-page);
         font-family: var(--font-sans);
+        font-optical-sizing: auto;
         font-size: var(--text-body);
         line-height: 1.65;
         -webkit-font-smoothing: antialiased;
@@ -179,6 +180,10 @@
         padding: 3px;
         gap: 2px;
         flex-shrink: 0;
+      }
+
+      .lang-switcher[hidden] {
+        display: none;
       }
 
       .lang-btn {
@@ -700,7 +705,7 @@
             <a href="#api" data-i18n="navApi">代码接口</a>
             <a href="#strategy" data-i18n="navStrategy">策略灵感</a>
           </nav>
-          <div class="lang-switcher" role="group" data-i18n-aria="langAria" aria-label="切换语言">
+          <div class="lang-switcher" role="group" data-i18n-aria="langAria" aria-label="切换语言" hidden>
             <button type="button" class="lang-btn lang-btn-active" data-lang="zh-CN" aria-pressed="true">简中</button>
             <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
           </div>
@@ -1367,6 +1372,9 @@
           }
         };
 
+        var SWITCHER_ENABLED = false;
+        var LOCKED_LANG = "zh-CN";
+
         function normalizeLang(raw) {
           if (!raw) return "en";
           var s = String(raw).trim().toLowerCase().replace("_", "-");
@@ -1380,6 +1388,7 @@
             var q = params.get("lang");
             if (q && q.trim()) return normalizeLang(q);
           } catch (e) {}
+          if (!SWITCHER_ENABLED) return LOCKED_LANG;
           var langs = Array.isArray(navigator.languages) && navigator.languages.length
             ? navigator.languages
             : [navigator.language || ""];
@@ -1393,6 +1402,11 @@
           document.title = pack.title;
           var metaDesc = document.getElementById("meta-description");
           if (metaDesc) metaDesc.setAttribute("content", pack.metaDesc);
+
+          var switchers = document.querySelectorAll(".lang-switcher");
+          for (var sIdx = 0; sIdx < switchers.length; sIdx++) {
+            switchers[sIdx].hidden = !SWITCHER_ENABLED;
+          }
 
           var nodes = document.querySelectorAll("[data-i18n]");
           for (var i = 0; i < nodes.length; i++) {
@@ -1421,6 +1435,7 @@
         var btns = document.querySelectorAll(".lang-btn");
         for (var b = 0; b < btns.length; b++) {
           btns[b].addEventListener("click", function (ev) {
+            if (!SWITCHER_ENABLED) return;
             var next = ev.currentTarget.getAttribute("data-lang");
             applyLang(next);
             try {

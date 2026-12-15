@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Google Cloud AI Builder Challenge</title>
+    <title>Google Cloud AI 实战挑战赛</title>
     <meta
       name="description"
-      content="Choose one of three hands-on Google Cloud AI booth challenges: smart ticket routing, AI short film creation, or AI dino grid arena."
+      content="选择一项 Google Cloud AI 实战挑战，即刻开启智能调度、AI 短片创作与智能体棋盘竞技现场体验。"
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -52,11 +52,11 @@
           </svg>
           <div class="brand-text">
             <span class="brand-name" data-i18n="header.brand"
-              >Google Cloud AI Builder Challenge</span
+              >Google Cloud AI 实战挑战赛</span
             >
             <span class="brand-divider" aria-hidden="true"></span>
             <span class="brand-sub" data-i18n="header.subtitle"
-              >Interactive Booth Arena</span
+              >展台互动体验区</span
             >
           </div>
         </div>
@@ -64,8 +64,9 @@
         <nav
           id="lang-switcher"
           class="lang-switcher"
-          aria-label="Switch interface language"
+          aria-label="切换界面语言"
           data-i18n-aria="header.langSwitcherAria"
+          hidden
         ></nav>
       </div>
     </header>
@@ -76,17 +77,16 @@
           INTERACTIVE AI ARENA
         </p>
         <h1 id="hero-title" class="hero-title" data-i18n="hero.title">
-          Choose Your AI Builder Challenge
+          选择你的 AI 实战挑战
         </h1>
         <p class="hero-subtitle" data-i18n="hero.subtitle">
-          Pick any of three live hands-on challenges — tune a real-time ticket
-          router, direct an AI short film, or outsmart rivals in a grid arena.
+          三项高能互动赛题任选其一，体验智能工单实时调度、AI 短片创意生成与小恐龙棋盘策略竞技。
         </p>
       </section>
 
       <section
         class="cards-grid"
-        aria-label="Available AI Challenges"
+        aria-label="可选 AI 实战挑战"
       >
         <!-- Card 1 (Left): Precision Dispatch: AI Smart Routing -->
         <article
@@ -99,7 +99,7 @@
               id="canvas-ticket"
               class="preview-canvas"
               role="img"
-              aria-label="Gemini Core Router Preview"
+              aria-label="Gemini 调度核心预览"
               data-i18n-aria="challenges.ticket.canvas.caption"
             ></canvas>
           </div>
@@ -113,18 +113,16 @@
               >
               <span class="card-accent-dot" aria-hidden="true"></span>
               <span class="card-tag" data-i18n="challenges.ticket.tag"
-                >Smart Routing · Dispatch</span
+                >智能调度 · 算法调优</span
               >
             </div>
 
             <h2 class="card-title" data-i18n="challenges.ticket.title">
-              Precision Dispatch: AI Smart Routing
+              精准派单：AI 智能调度赛
             </h2>
 
             <p class="card-desc" data-i18n="challenges.ticket.description">
-              Harness the Gemini Dispatcher Core to catch misclassified tickets
-              mid-flight and route four live queues across six specialist
-              workers for top score.
+              驾驭 Gemini 核心派单引擎，精准识破伪装误标工单，将四类高并发请求动态路由至六位专席以赢得高分。
             </p>
 
             <ul class="card-pills" id="pills-ticket"></ul>
@@ -137,7 +135,7 @@
                 rel="noopener"
               >
                 <span class="card-cta-label" data-i18n="actions.startChallenge"
-                  >Start Challenge</span
+                  >开始挑战</span
                 >
                 <svg
                   class="card-cta-arrow"
@@ -170,7 +168,7 @@
               id="canvas-video"
               class="preview-canvas"
               role="img"
-              aria-label="AI Director Stage Preview"
+              aria-label="AI 导演评审预览"
               data-i18n-aria="challenges.video.canvas.caption"
             ></canvas>
           </div>
@@ -184,17 +182,16 @@
               >
               <span class="card-accent-dot" aria-hidden="true"></span>
               <span class="card-tag" data-i18n="challenges.video.tag"
-                >Generative Video · Directing</span
+                >视频生成 · 创意导演</span
               >
             </div>
 
             <h2 class="card-title" data-i18n="challenges.video.title">
-              Spark to Screen: AI Short Film Challenge
+              灵感成片：AI 短片创作赛
             </h2>
 
             <p class="card-desc" data-i18n="challenges.video.description">
-              Direct a cinematic 4→0 countdown short with generative AI, earn a
-              6-axis AI director critique, and aim for a coveted UR rarity crest.
+              化身 AI 创意导演，构思并生成 4→0 光影倒数短片，接受多维度 AI 评委打分并冲击 UR 稀有评级。
             </p>
 
             <ul class="card-pills" id="pills-video"></ul>
@@ -207,7 +204,7 @@
                 rel="noopener"
               >
                 <span class="card-cta-label" data-i18n="actions.startChallenge"
-                  >Start Challenge</span
+                  >开始挑战</span
                 >
                 <svg
                   class="card-cta-arrow"
@@ -240,7 +237,7 @@
               id="canvas-dino"
               class="preview-canvas"
               role="img"
-              aria-label="Live Grid Arena Preview"
+              aria-label="棋盘实时战况预览"
               data-i18n-aria="challenges.dino.canvas.caption"
             ></canvas>
           </div>
@@ -254,18 +251,16 @@
               >
               <span class="card-accent-dot" aria-hidden="true"></span>
               <span class="card-tag" data-i18n="challenges.dino.tag"
-                >Agent Strategy · Grid Arena</span
+                >智能体策略 · 棋盘竞技</span
               >
             </div>
 
             <h2 class="card-title" data-i18n="challenges.dino.title">
-              Dino Treasure Hunt: AI Grid Arena
+              小恐龙夺宝：AI 棋盘竞技
             </h2>
 
             <p class="card-desc" data-i18n="challenges.dino.description">
-              Command your Radiant Gold Dino against four tiers of AI rivals —
-              outmaneuver walls to claim coins, gems, and high-value +15 meteor
-              drops.
+              编写或调优你的 AI 策略脚本，指挥金色恐龙在棋盘迷宫中智斗四阶对手，抢占金币、宝石与空投陨石。
             </p>
 
             <ul class="card-pills" id="pills-dino"></ul>
@@ -278,7 +273,7 @@
                 rel="noopener"
               >
                 <span class="card-cta-label" data-i18n="actions.startChallenge"
-                  >Start Challenge</span
+                  >开始挑战</span
                 >
                 <svg
                   class="card-cta-arrow"
@@ -308,7 +303,7 @@
           >Powered by Google Cloud &amp; Gemini</span
         >
         <span class="footer-note" data-i18n="footer.kioskNote"
-          >Select “Next Participant” after your run to return here</span
+          >完成挑战后点击「换下一位」即可返回本选单页</span
         >
       </div>
     </footer>
@@ -320,7 +315,7 @@
       aria-modal="true"
       aria-labelledby="launch-title"
       aria-describedby="launch-hint"
-      aria-label="Launching challenge arena"
+      aria-label="正在启动挑战赛场"
       data-i18n-aria="launch.dialogAria"
       hidden
     >
@@ -364,9 +359,9 @@
           <span id="launch-badge" class="launch-badge tabular-nums">01</span>
         </div>
 
-        <h2 id="launch-title" class="launch-title">Launching…</h2>
+        <h2 id="launch-title" class="launch-title">正在进入…</h2>
         <p id="launch-hint" class="launch-hint" aria-live="polite">
-          Connecting to the cloud arena, please wait…
+          正在连接云端赛场，请稍候…
         </p>
 
         <div class="launch-progress" aria-hidden="true">
@@ -379,7 +374,7 @@
           class="launch-cancel-btn"
           data-i18n="launch.cancel"
         >
-          Cancel
+          取消返回
         </button>
       </div>
     </div>

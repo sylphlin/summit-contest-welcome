@@ -402,7 +402,7 @@ function createVideoRenderer() {
           ? labels.radarAxes
           : ["Story", "Pace", "Light", "Craft", "Morph", "Unity"];
 
-      ctx.font = '500 9px "Inter", "Noto Sans SC", sans-serif';
+      ctx.font = '500 9px "Google Sans Flex", "Noto Sans SC", sans-serif';
       ctx.fillStyle = "rgba(203, 213, 225, 0.72)";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -513,7 +513,7 @@ function createVideoRenderer() {
 
       // Tiny UR label beneath crest
       const rarityCaption = labels?.rarityLabel || "UR";
-      ctx.font = '600 9px "Inter", "Noto Sans SC", sans-serif';
+      ctx.font = '600 9px "Google Sans Flex", "Noto Sans SC", sans-serif';
       ctx.fillStyle = "rgba(247, 210, 115, 0.78)";
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -1417,7 +1417,7 @@ function createTicketRenderer() {
       // Reclassification catch pill above hub
       if (reclassifyBanner > 0.05) {
         const badgeText = labels?.reclassifyLabel || "RECLASSIFIED";
-        ctx.font = '600 9px "Inter", "Noto Sans SC", sans-serif';
+        ctx.font = '600 9px "Google Sans Flex", "Noto Sans SC", sans-serif';
         const tw = ctx.measureText(badgeText).width + 14;
         const bx = hubX - tw / 2;
         const by = hubY - hubR - 28;

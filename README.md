@@ -9,14 +9,13 @@ Zero-build-dependency static kiosk welcome portal for the three interactive 20-m
 ## Features
 
 - **Zero build step**: Pure HTML5, Vanilla CSS, and native ES Modules (`js/`).
-- **Light Studio aesthetic**: Bright `#f5f6f8` / `#ffffff` editorial booth layout with a sticky frosted top bar (`简中 | EN`) and three dark, high-contrast, 60fps DPR-scaled HTML5 `<canvas>` live previews (`prefers-reduced-motion` aware).
+- **Light Studio aesthetic**: Bright `#f5f6f8` / `#ffffff` editorial booth layout using the unified `Google Sans Flex` + `Noto Sans SC` + `JetBrains Mono` typography stack, a sticky frosted top bar, and three dark, high-contrast, 60fps DPR-scaled HTML5 `<canvas>` live previews (`prefers-reduced-motion` aware).
 - **Frosted Launch Overlay (Cloud Run Cold-Start Feedback)**: Clicking a challenge card opens a frosted modal (`#launch-overlay`) with per-challenge accent spinner/progress bar, automatically updates to a cold-start wake-up hint after 1.5s, supports Cancel / `Escape` abort, and resets cleanly via `pageshow` when returning through browser back navigation.
 - **Participant-only kiosk entry**: No `/admin` or `/screen` links anywhere.
 - **Runtime URL configuration**: Challenge links live in [`config.json`](./config.json) and are strictly validated (`https://` or `http://localhost` only) before use.
-- **Extensible JSON language packs**: Ships with Simplified Chinese (`locales/zh-CN.json`) and English (`locales/en.json`), managed via [`locales/manifest.json`](./locales/manifest.json).
-  - Resolves `?lang=` query parameter first, then browser `navigator.languages` / `navigator.language` (any `zh*` including `zh-TW`/`zh-HK` → `zh-CN`, everything else → `en`).
-  - Intentionally does not persist to `localStorage`, so returning from a challenge without `?lang=` cleanly resets to the browser default for the next participant.
-  - Switching languages updates all UI copy and canvas captions immediately and appends `?lang=<activeLang>` to all three challenge links.
+- **Extensible JSON language packs (reversible `zh-CN` default lock)**: Ships with Simplified Chinese (`locales/zh-CN.json`) and English (`locales/en.json`), managed via [`locales/manifest.json`](./locales/manifest.json) and controlled by `LANGUAGE_SWITCHER_ENABLED` / `LOCKED_LOCALE` in [`js/i18n.js`](./js/i18n.js).
+  - Currently `LANGUAGE_SWITCHER_ENABLED = false` (`LOCKED_LOCALE = "zh-CN"`): hides the top-right switcher UI and defaults to `zh-CN` when no `?lang=` query parameter is present (ignoring browser `en-US` locale on English-OS booth laptops), while still honoring explicit `?lang=en` / `?lang=zh-CN` URL overrides and propagating `?lang=<activeLang>` to the 3 challenge links.
+  - Flip `LANGUAGE_SWITCHER_ENABLED = true` in `js/i18n.js` to re-enable the top-right `简中 | EN` switcher and browser locale auto-detection (`?lang=` → `navigator.languages`/`navigator.language` → `en`, no `localStorage`).
 - **Standalone Rules Manuals Mirror (`rules/`)**: Mirrors the three standalone bilingual rules manuals (`rules/ticket.html`, `rules/video.html`, `rules/dino.html`) for QR-code access via GitHub Pages.
 
 ## Local Preview

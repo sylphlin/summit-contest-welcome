@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -32,7 +32,7 @@
         --accent-border: rgba(184, 59, 40, 0.24);
         --status-ok: #157347;
         --status-ok-soft: rgba(21, 115, 71, 0.08);
-        --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+        --font-sans: "Google Sans Flex", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
         --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       }
 
@@ -53,6 +53,7 @@
         background: linear-gradient(180deg, var(--bg-page-top) 0%, var(--bg-page) 38%);
         background-color: var(--bg-page);
         font-family: var(--font-sans);
+        font-optical-sizing: auto;
         font-size: 0.9375rem;
         line-height: 1.65;
         -webkit-font-smoothing: antialiased;
@@ -166,6 +167,10 @@
         padding: 3px;
         gap: 2px;
         flex-shrink: 0;
+      }
+
+      .lang-switcher[hidden] {
+        display: none;
       }
 
       .lang-btn {
@@ -651,6 +656,7 @@
             role="group"
             aria-label="切换语言"
             data-i18n-aria="header.langAria"
+            hidden
           >
             <button type="button" class="lang-btn" data-lang-btn="zh-CN">简中</button>
             <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
@@ -699,7 +705,7 @@
             <span class="step-num">STEP 03</span>
             <h3 class="step-title" data-i18n="workflow.s3Title">上传参评、揭榜并登台首映</h3>
             <p class="step-desc" data-i18n="workflow.s3Desc">
-              将成片拖入上传区，通过本地与服务端硬规格校验后进入 AI 评审团审核（约 25–40 秒）。通过合规审查后即时揭晓六维战力雷达、导演讲评与专属诗评，同步排入现场大屏幕首映并生成专属扫码下载码。
+              将成片拖入上传区，通过本地与服务端硬规格校验后进入 AI 评审团审核（约 10–20 秒）。通过合规审查后即时揭晓六维战力雷达、导演讲评与专属诗评，同步排入现场大屏幕首映并生成专属扫码下载码。
             </p>
           </div>
         </div>
@@ -909,6 +915,8 @@
     <script>
       (function () {
         var STORAGE_KEY = "summit_lang";
+        var SWITCHER_ENABLED = false;
+        var LOCKED_LANG = "zh-CN";
         var MESSAGES = {
           "zh-CN": {
             "meta.title": "赛事规则手册 · 02 灵感成片：AI 短片创作赛",
@@ -930,7 +938,7 @@
             "workflow.s2Title": "在 Antigravity 先定图稿再出片",
             "workflow.s2Desc": "将提示词粘贴至 Antigravity，先审定并微调 AI 输出的分镜策划与视觉参考图稿，确认风格、构图与倒数呈现手法后再正式生成 30 秒视频，大幅减少返工耗时。",
             "workflow.s3Title": "上传参评、揭榜并登台首映",
-            "workflow.s3Desc": "将成片拖入上传区，通过本地与服务端硬规格校验后进入 AI 评审团审核（约 25–40 秒）。通过合规审查后即时揭晓六维战力雷达、导演讲评与专属诗评，同步排入现场大屏幕首映并生成专属扫码下载码。",
+            "workflow.s3Desc": "将成片拖入上传区，通过本地与服务端硬规格校验后进入 AI 评审团审核（约 10–20 秒）。通过合规审查后即时揭晓六维战力雷达、导演讲评与专属诗评，同步排入现场大屏幕首映并生成专属扫码下载码。",
             "workflow.tip": "限时 20 分钟重要提示：请在 Antigravity 中优先选用 Gemini 4 Hydrogen (Medium) 思考模式进行策划与制作，兼顾画面质感与生成速度，避免推理耗时过长导致超时。",
             "specs.heading": "二、硬性上传技术规格",
             "specs.kicker": "本地预检 + 服务端 FFprobe 双重校验",
@@ -1016,7 +1024,7 @@
             "workflow.s2Title": "Lock the Storyboard in Antigravity First",
             "workflow.s2Desc": "Paste the prompt into Antigravity, review and tune the storyboard plan and visual reference frames first, and only render the 30-second video once you love the look—saving precious time.",
             "workflow.s3Title": "Submit, Reveal Score & Premiere Live",
-            "workflow.s3Desc": "Drop your MP4 into the uploader. After upfront spec verification, the AI Jury evaluates your film in ~25–40 seconds, revealing a 6-axis radar score, director critique, and original poetic verse while queuing your clip for the main screen and download QR.",
+            "workflow.s3Desc": "Drop your MP4 into the uploader. After upfront spec verification, the AI Jury evaluates your film in ~10–20 seconds, revealing a 6-axis radar score, director critique, and original poetic verse while queuing your clip for the main screen and download QR.",
             "workflow.tip": "20-Minute Time Tip: Select Gemini 4 Hydrogen (Medium) reasoning mode in Antigravity to balance cinematic craft and fast turnaround so you finish comfortably within 20 minutes.",
             "specs.heading": "2. Hard-Line Upload Specs",
             "specs.kicker": "Verified both in-browser and server-side via FFprobe",
@@ -1101,6 +1109,8 @@
             if (fromUrl) return fromUrl;
           } catch (e) {}
 
+          if (!SWITCHER_ENABLED) return LOCKED_LANG;
+
           try {
             var fromStorage = normalizeLang(window.localStorage.getItem(STORAGE_KEY));
             if (fromStorage) return fromStorage;
@@ -1120,6 +1130,13 @@
         }
 
         function applyLang(lang, persist) {
+          if (!SWITCHER_ENABLED) {
+            persist = false;
+          }
+          var switchers = document.querySelectorAll(".lang-switcher");
+          for (var s = 0; s < switchers.length; s++) {
+            switchers[s].hidden = !SWITCHER_ENABLED;
+          }
           var dict = MESSAGES[lang] || MESSAGES["zh-CN"];
           document.documentElement.lang = lang;
           document.title = dict["meta.title"];
@@ -1168,6 +1185,7 @@
         var buttons = document.querySelectorAll("[data-lang-btn]");
         for (var idx = 0; idx < buttons.length; idx++) {
           buttons[idx].addEventListener("click", function (ev) {
+            if (!SWITCHER_ENABLED) return;
             var target = ev.currentTarget.getAttribute("data-lang-btn");
             if (target === "zh-CN" || target === "en") {
               applyLang(target, true);

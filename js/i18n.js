@@ -9,6 +9,9 @@
  * without ?lang= always resets cleanly to the browser default for the next participant.
  */
 
+export const LANGUAGE_SWITCHER_ENABLED = false;
+export const LOCKED_LOCALE = "zh-CN";
+
 const FALLBACK_MANIFEST = {
   fallbackLocale: "en",
   locales: [
@@ -70,9 +73,11 @@ function matchLocaleCode(rawTag, locales) {
 
 export function resolveInitialLocale(manifest, searchString, navigatorObj) {
   const locales = Array.isArray(manifest?.locales) ? manifest.locales : [];
-  const fallback = manifest?.fallbackLocale || "en";
+  const fallback = LANGUAGE_SWITCHER_ENABLED
+    ? manifest?.fallbackLocale || "en"
+    : LOCKED_LOCALE;
 
-  // Priority 1: explicit ?lang= query parameter
+  // Priority 1: explicit ?lang= query parameter (always honored, even when switcher UI is hidden)
   try {
     const params = new URLSearchParams(searchString || "");
     const queryLang = params.get("lang");
@@ -82,6 +87,11 @@ export function resolveInitialLocale(manifest, searchString, navigatorObj) {
     }
   } catch {
     // Ignore malformed query strings
+  }
+
+  // When switcher UI is disabled, omit browser locale detection and default to LOCKED_LOCALE
+  if (!LANGUAGE_SWITCHER_ENABLED) {
+    return LOCKED_LOCALE;
   }
 
   // Priority 2: browser language preferences (navigator.languages -> navigator.language)
@@ -123,7 +133,7 @@ export function lookupKey(messages, dottedKey) {
 export class I18nManager {
   constructor() {
     this.manifest = FALLBACK_MANIFEST;
-    this.activeLocale = "en";
+    this.activeLocale = LANGUAGE_SWITCHER_ENABLED ? "en" : LOCKED_LOCALE;
     this.cache = new Map();
     this.messages = {};
     this.listeners = new Set();
@@ -136,7 +146,7 @@ export class I18nManager {
       window.location.search,
       window.navigator
     );
-    await this.setLocale(initial);
+    await this._applyLocale(initial);
     return this.activeLocale;
   }
 
@@ -190,8 +200,15 @@ export class I18nManager {
   }
 
   async setLocale(requestedCode) {
+    if (!LANGUAGE_SWITCHER_ENABLED) {
+      return;
+    }
+    await this._applyLocale(requestedCode);
+  }
+
+  async _applyLocale(requestedCode) {
     const entry = this._findEntry(requestedCode);
-    const targetCode = entry ? entry.code : "en";
+    const targetCode = entry ? entry.code : LOCKED_LOCALE;
 
     let loaded;
     try {
@@ -272,6 +289,12 @@ export class I18nManager {
     while (container.firstChild) {
       container.removeChild(container.firstChild);
     }
+
+    if (!LANGUAGE_SWITCHER_ENABLED) {
+      container.hidden = true;
+      return;
+    }
+    container.hidden = false;
 
     const locales = this.manifest.locales || [];
     if (locales.length <= 3) {
